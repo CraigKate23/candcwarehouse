@@ -269,6 +269,13 @@ export const transloadServicePath = "/services/transloading";
 export const deconsolidationGuidePath =
   "/guides/container-deconsolidation-port-of-charleston";
 
+// Guide for choosing a 3PL warehouse near the Port of Charleston, using
+// only facts already published on /3pl-charleston-sc, the service pages,
+// /facility, /faq, /quote, /contact, and the location pages.
+// No rate is added here.
+export const threePlGuidePath =
+  "/guides/choosing-a-3pl-warehouse-charleston-sc";
+
 // The ten services on the homepage, in that order.
 export const serviceLinks: { label: string; href: string }[] = [
   { label: "Bonded storage", href: "/services/bonded-storage" },
@@ -337,6 +344,17 @@ export const guides = [
       "Break a single inbound container or trailer into multiple outbound shipments — by customer, by store, by region. Especially useful for importers consolidating overseas to save ocean freight, then needing the cargo split once it lands.",
     footerLabel: "Deconsolidation Charleston",
     service: serviceByHref("/services/deconsolidation"),
+  },
+  {
+    path: threePlGuidePath,
+    title: "How to choose a 3PL warehouse in Charleston, SC",
+    summary:
+      "A checklist for choosing a third-party logistics warehouse near the Port of Charleston: the miles to the terminals, a CBP Class 3 bond, and the floor work after the container lands.",
+    footerLabel: "Choosing a 3PL",
+    service: {
+      label: "3PL warehouse in Charleston, SC",
+      href: threePlPath,
+    },
   },
 ] as const;
 
