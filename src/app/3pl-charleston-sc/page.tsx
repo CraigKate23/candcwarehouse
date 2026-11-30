@@ -16,6 +16,7 @@ import {
   ladsonOperatingLine,
   serviceLinks,
   terminalsGuidePath,
+  threePlGuidePath,
   threePlPath,
 } from "../components/styles";
 
@@ -330,6 +331,11 @@ export default function ThreePlCharlestonPage() {
             staging — is{" "}
             <Link href="/services/transloading" style={linkStyle}>
               container transloading near the Port of Charleston
+            </Link>
+            . What to look for before booking — terminal proximity, bonded
+            capability, the floor work, and WMS visibility — is the{" "}
+            <Link href={threePlGuidePath} style={linkStyle}>
+              guide to choosing a 3PL warehouse in Charleston, SC
             </Link>
             .
           </p>
