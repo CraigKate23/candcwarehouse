@@ -4,6 +4,7 @@ import { HanahanLink } from "../../components/HanahanLink";
 import { LadsonLink } from "../../components/LadsonLink";
 import {
   business,
+  businessHours,
   colors,
   container,
   eyebrow,
@@ -26,10 +27,13 @@ import {
 } from "../../components/service-blocks";
 
 const PATH = "/services/deconsolidation";
+// 64 characters. The query phrase leads, then Port of Charleston.
+// `absolute` keeps the layout template from appending the business name.
 const TITLE =
-  "Charleston Container Deconsolidation | Port of Charleston | C&C";
+  "Container Deconsolidation in Charleston, SC | Port of Charleston";
+// 151 characters.
 const DESCRIPTION =
-  "Warehouse container deconsolidation at the Port of Charleston. Split one inbound ocean container by customer, store, or region in Ladson and Hanahan, SC.";
+  "Container Deconsolidation in Charleston, SC near the Port of Charleston. Split one ocean container by customer, store, or region in Ladson and Hanahan.";
 
 const linkStyle = {
   color: colors.accent,
@@ -52,7 +56,7 @@ export const metadata: Metadata = {
         url: "/images/og-default.jpg",
         width: 1200,
         height: 630,
-        alt: "C&C Warehouse — container deconsolidation at the Port of Charleston",
+        alt: "C&C Warehouse — container deconsolidation in Charleston, SC near the Port of Charleston",
       },
     ],
   },
@@ -88,14 +92,23 @@ const PORT_ANSWER = `Yes. Drayage from Wando Welch, North Charleston Terminal, a
 const PROCESS_ANSWER =
   "The container or trailer arrives at the dock with the master bill of lading. Drayage from Wando Welch, NCT, or Leatherman can be part of the same move. Palletized freight is checked against the manifest. Floor-loaded freight is hand-unloaded and piece-counted before anything is blended into a destination. Cartons and pallets are staged by customer, store, or region using the manifest and the routing rules you sent with the booking. Each destination leaves on its own house BOL, as LTL or truckload. Pallet labels match what the receiving DC expects.";
 
+// Transloading and quote answers restate /services/transloading,
+// /guides/container-deconsolidation-port-of-charleston, /quote, and
+// /contact. No rate, fee, turnaround, certification, customer, or
+// capacity is added.
+const TRANSLOAD_ANSWER =
+  "Transloading is the port-direct version of cross-dock. The container comes off the chassis, is devanned on the dock, and the freight moves straight to outbound staging — no put-away, no rack pull, no second touch. Deconsolidation is the split itself. One master bill becomes several outbound shipments, each with its own house BOL. A load can be deconsolidated and then cross-docked, or it can sit until each destination is ready.";
+
+const QUOTE_ANSWER = `No rate is published on this page. Send a master bill of lading and a manifest that shows which cartons or pallets belong to which destination. If you have routing rules — by store, by DC, by customer — send those with the booking. The split is quoted from those documents. The quote page says the more you can tell us up front, the tighter the quote, and if you are not sure of a number, leave it blank. Call ${business.phoneDisplay}, email ${business.email}, or use the quote form. Hours published on the site are ${businessHours.display}.`;
+
 const FAQ: { q: string; a: string }[] = [
   {
     q: "Is Charleston deconsolidation the same as school-district deconsolidation?",
     a: `No. On this page, Charleston deconsolidation means container deconsolidation at a Port of Charleston warehouse. ${business.name} splits one inbound container or trailer into outbound shipments by customer, store, or region on the floor in Ladson and Hanahan. The company is ${business.legalName}. School-district deconsolidation is a different topic and is not a service offered here.`,
   },
   {
-    q: "What is container deconsolidation?",
-    a: "Container deconsolidation breaks one inbound container or trailer into multiple outbound shipments — by customer, by store, or by region. Importers often consolidate overseas to save ocean freight, then need the cargo split once it lands at the Port of Charleston. We do that split on our warehouse floor in Ladson and Hanahan.",
+    q: "What is container deconsolidation in Charleston, SC?",
+    a: "Container deconsolidation in Charleston, SC is freight deconsolidation near the Port of Charleston. It breaks one inbound container or trailer into multiple outbound shipments — by customer, by store, or by region. Importers often consolidate overseas to save ocean freight, then need the cargo split once it lands at the Port of Charleston. We do that split on our warehouse floor in Ladson and Hanahan.",
   },
   {
     q: "Who is Port of Charleston container deconsolidation for?",
@@ -112,6 +125,10 @@ const FAQ: { q: string; a: string }[] = [
   {
     q: "How is deconsolidation different from devanning?",
     a: "Devanning is the hand-unload of an ocean container at the warehouse, with a piece-count audit against the bill of lading. Deconsolidation is the split that turns one inbound into several outbound shipments. Floor-loaded freight is devanned and piece-counted first, then sorted to destination. Palletized freight is broken down only as far as the manifest requires. After a devan, cargo can be staged to rack, cross-docked to an outbound carrier, or palletized per your SOP. Deconsolidation is the path that leaves as separate house bills of lading and LTL or truckload pickups.",
+  },
+  {
+    q: "How is container deconsolidation different from devanning, transloading, and cross-dock?",
+    a: `Devanning is the hand-unload of an ocean container at the warehouse, with a piece-count audit against the bill of lading. Floor-loaded freight is devanned and piece-counted first, then sorted to destination. Palletized freight is broken down only as far as the manifest requires. Cross-dock is about speed: freight in one side and out the other, often the same day, with little or no dwell. ${TRANSLOAD_ANSWER}`,
   },
   {
     q: "Where do you deconsolidate containers in Charleston, SC?",
@@ -137,6 +154,10 @@ const FAQ: { q: string; a: string }[] = [
     q: "What goes out the door?",
     a: "Separate house bills of lading and LTL or truckload pickups against each destination. Parcel is a pick-and-pack question, not a deconsolidation one. Labels and BOLs are handed off the way the downstream warehouse expects them.",
   },
+  {
+    q: "How do I request a container deconsolidation quote?",
+    a: QUOTE_ANSWER,
+  },
 ];
 
 const serviceJsonLd = {
@@ -144,7 +165,12 @@ const serviceJsonLd = {
   "@type": "Service",
   "@id": `https://www.candcwarehouse.com${PATH}#service`,
   serviceType: "Container Deconsolidation",
-  name: "Container Deconsolidation at the Port of Charleston",
+  name: "Container Deconsolidation in Charleston, SC",
+  alternateName: [
+    "Freight deconsolidation near the Port of Charleston",
+    "Charleston container deconsolidation",
+    "Container deconsolidation at the Port of Charleston",
+  ],
   description: DESCRIPTION,
   url: `https://www.candcwarehouse.com${PATH}`,
   provider: { "@id": "https://www.candcwarehouse.com/#localbusiness" },
@@ -175,24 +201,39 @@ export default function DeconsolidationPage() {
       <ServiceHero
         crumb="Container deconsolidation"
         eyebrowText="One ocean container, many outbound shipments"
-        title="Container Deconsolidation at the Port of Charleston"
-        slogan="One ocean box. As many outbound shipments as the manifest says."
+        title="Container Deconsolidation in Charleston, SC"
+        slogan="Freight deconsolidation near the Port of Charleston."
         lede={
           <>
-            Container deconsolidation is the warehouse split after a
-            consolidated ocean container lands at the Port of Charleston.
-            Importers consolidate overseas to save ocean freight, then need
-            the cargo split once it lands. We receive the container at the{" "}
+            Container deconsolidation in Charleston, SC is freight
+            deconsolidation near the Port of Charleston. One inbound ocean
+            container or trailer is split on the warehouse floor — by
+            customer, by store, or by region — after it lands. Importers
+            consolidate overseas to save ocean freight, then need the cargo
+            split. We receive the container at the{" "}
             <LadsonLink>{ladsonLocation.query}</LadsonLink> or the{" "}
-            <HanahanLink>{hanahanLocation.query}</HanahanLink>, sort it by
-            customer, store, or region, and tender separate outbound
-            shipments. Floor-loaded boxes start with a piece-count unload —{" "}
+            <HanahanLink>{hanahanLocation.query}</HanahanLink> and tender
+            separate outbound shipments. Floor-loaded boxes start with a
+            piece-count unload —{" "}
             <Link href="/services/devanning" style={linkStyle}>
               container devanning in Charleston
             </Link>
             . Same-day turns that should not dwell at all belong on{" "}
             <Link href="/services/cross-dock" style={linkStyle}>
               cross-dock in Charleston
+            </Link>
+            . The port-direct version of that handoff, off the chassis and
+            straight to outbound staging, is{" "}
+            <Link href="/services/transloading" style={linkStyle}>
+              container transloading
+            </Link>
+            . A longer walkthrough is the{" "}
+            <Link href={deconsolidationGuidePath} style={linkStyle}>
+              container deconsolidation guide
+            </Link>
+            . Send the manifest and the destinations with a{" "}
+            <Link href="/quote" style={linkStyle}>
+              quote
             </Link>
             .
           </>
@@ -414,7 +455,7 @@ export default function DeconsolidationPage() {
       />
 
       <FaqList
-        title="Questions importers ask before the first container split."
+        title="Questions about container deconsolidation in Charleston, SC."
         items={FAQ}
       />
 

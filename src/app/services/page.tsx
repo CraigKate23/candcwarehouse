@@ -619,7 +619,7 @@ export default function ServicesPage() {
                     {s.id === "devanning"
                       ? "Container devanning in Charleston →"
                       : s.id === "deconsolidation"
-                        ? "Container deconsolidation Charleston →"
+                        ? "Container deconsolidation in Charleston, SC →"
                         : `Full ${s.title.toLowerCase()} details →`}
                   </Link>
                 )}

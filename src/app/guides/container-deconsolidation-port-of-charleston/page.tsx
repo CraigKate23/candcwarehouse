@@ -88,7 +88,7 @@ const ladsonMiles = buildingMiles(ladsonLocation.drives);
 const hanahanMiles = buildingMiles(hanahanLocation.drives);
 
 const RELATED: { href: string; label: string }[] = [
-  { href: "/services/deconsolidation", label: "Port of Charleston deconsolidation" },
+  { href: "/services/deconsolidation", label: "Container deconsolidation in Charleston, SC" },
   { href: "/services/devanning", label: "Container devanning in Charleston" },
   { href: "/services/cross-dock", label: "Cross-dock" },
   { href: "/services/transloading", label: "Container transloading" },
@@ -296,7 +296,7 @@ export default function ContainerDeconsolidationGuidePage() {
             General Order facility. This guide explains container
             deconsolidation at the Port of Charleston. The service page is{" "}
             <Link href="/services/deconsolidation" style={linkStyle}>
-              Port of Charleston deconsolidation
+              container deconsolidation in Charleston, SC
             </Link>
             . It does not publish a rate. Use the{" "}
             <Link href="/quote" style={linkStyle}>
@@ -352,9 +352,9 @@ export default function ContainerDeconsolidationGuidePage() {
           <p style={ledeStyle}>
             Container deconsolidation breaks one inbound container or
             trailer into multiple outbound shipments — by customer, by
-            store, or by region. That is the definition on the{" "}
+            store, or by region. That is the definition used for{" "}
             <Link href="/services/deconsolidation" style={linkStyle}>
-              deconsolidation page
+              container deconsolidation in Charleston, SC
             </Link>
             . The warehouse does that split on the floor in Ladson and
             Hanahan, before a long inland haul. One master bill becomes
@@ -603,7 +603,7 @@ export default function ContainerDeconsolidationGuidePage() {
           <p style={ledeStyle}>
             The service page is{" "}
             <Link href="/services/deconsolidation" style={linkStyle}>
-              Port of Charleston deconsolidation
+              container deconsolidation in Charleston, SC
             </Link>
             . The unload is{" "}
             <Link href="/services/devanning" style={linkStyle}>
