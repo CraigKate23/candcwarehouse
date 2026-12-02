@@ -19,6 +19,7 @@ import {
   serviceLinks,
   terminalsGuidePath,
   threePlPath,
+  warehouseSpaceGuidePath,
 } from "../../components/styles";
 
 const PATH = ladsonLocation.path;
@@ -177,6 +178,23 @@ export default function LadsonLocationPage() {
             }}
           >
             {ladsonOperatingLine}
+          </p>
+          <p
+            style={{
+              fontFamily: fonts.body,
+              fontSize: 18,
+              lineHeight: 1.65,
+              color: colors.steel,
+              marginTop: 14,
+              maxWidth: 760,
+            }}
+          >
+            If you are comparing a lease with an operating warehouse, the
+            guide to{" "}
+            <Link href={warehouseSpaceGuidePath} style={linkStyle}>
+              warehouse space in Ladson and Hanahan
+            </Link>{" "}
+            covers leasing versus a 3PL near the Port of Charleston.
           </p>
           <p
             style={{

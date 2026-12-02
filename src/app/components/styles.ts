@@ -276,6 +276,15 @@ export const deconsolidationGuidePath =
 export const threePlGuidePath =
   "/guides/choosing-a-3pl-warehouse-charleston-sc";
 
+// Guide that compares leasing industrial space with using a public or
+// 3PL warehouse, for the Ladson and Hanahan queries. Facts are only
+// those already published on the location pages, /facility,
+// /3pl-charleston-sc, the service pages, /quote, and /contact.
+// The leasing-versus-3PL contrast is generic and non-numeric.
+// No rent, lease rate, or handling rate is added here.
+export const warehouseSpaceGuidePath =
+  "/guides/warehouse-space-ladson-hanahan-sc";
+
 // The ten services on the homepage, in that order.
 export const serviceLinks: { label: string; href: string }[] = [
   { label: "Bonded storage", href: "/services/bonded-storage" },
@@ -351,6 +360,18 @@ export const guides = [
     summary:
       "A checklist for choosing a third-party logistics warehouse near the Port of Charleston: the miles to the terminals, a CBP Class 3 bond, and the floor work after the container lands.",
     footerLabel: "Choosing a 3PL",
+    service: {
+      label: "3PL warehouse in Charleston, SC",
+      href: threePlPath,
+    },
+  },
+  {
+    path: warehouseSpaceGuidePath,
+    title:
+      "Warehouse space in Ladson & Hanahan, SC: leasing vs. a 3PL warehouse",
+    summary:
+      "A lease is a term on a building you staff and equip. A public or 3PL warehouse is the space and the handling you use, on a floor that already runs.",
+    footerLabel: "Leasing vs. a 3PL",
     service: {
       label: "3PL warehouse in Charleston, SC",
       href: threePlPath,

@@ -24,7 +24,7 @@ const SITE_URL =
 
 const TITLE = "Port of Charleston Importer Guides | C&C Warehouse";
 const DESCRIPTION =
-  "Importer guides for the Port of Charleston: terminal distances, Amazon FBA, General Order, transloading, deconsolidation, and choosing a 3PL at C&C.";
+  "Importer guides for the Port of Charleston: warehouse space, terminal distances, Amazon FBA, General Order, transloading, deconsolidation, and choosing a 3PL.";
 const H1 = "Port of Charleston importer guides";
 
 export const metadata: Metadata = {

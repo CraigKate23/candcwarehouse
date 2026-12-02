@@ -17,6 +17,7 @@ import {
   locationsPath,
   terminalsGuidePath,
   threePlPath,
+  warehouseSpaceGuidePath,
 } from "../components/styles";
 
 const PATH = locationsPath;
@@ -127,8 +128,12 @@ export default function LocationsPage() {
               {hanahanLocation.query}
             </Link>
             . These are operating warehouses, not a commercial listing of
-            space for lease. The company has been family-run since{" "}
-            {business.foundedYear}.
+            space for lease. The guide to{" "}
+            <Link href={warehouseSpaceGuidePath} style={linkStyle}>
+              warehouse space in Ladson and Hanahan
+            </Link>{" "}
+            covers leasing versus a 3PL near the Port of Charleston. The
+            company has been family-run since {business.foundedYear}.
           </p>
           <p
             style={{
