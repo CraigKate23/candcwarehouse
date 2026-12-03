@@ -28,9 +28,11 @@ const SITE_URL =
 
 const [wando, nct, leatherman, greer] = hanahanLocation.drives;
 
-// 58 characters: the query, then Port of Charleston, then Bonded & GO.
-const TITLE = `${hanahanLocation.heading} near Port of Charleston | Bonded & GO`;
-const DESCRIPTION = `${hanahanLocation.query}: operating CBP Class 3 bonded and General Order warehouse, not space for lease. Closest C&C building to the terminals: ${leatherman.label} ${leatherman.distance}, ${nct.label} ${nct.distance}. ${hanahanLocation.sqft} sq ft at ${hanahanLocation.street}.`;
+// 59 characters: the query, then Port of Charleston, then 3PL and bonded.
+const TITLE = `${hanahanLocation.heading} near Port of Charleston | 3PL & Bonded`;
+// 159 characters. Distances are the published Hanahan figures. Square
+// footage and the street stay on the page; they do not fit here with 3PL.
+const DESCRIPTION = `${hanahanLocation.query}: operating 3PL, CBP Class 3 bonded and GO warehousing near the Port of Charleston, not space for lease. ${leatherman.label} ${leatherman.distance}, ${nct.label} ${nct.distance}.`;
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -58,6 +60,10 @@ const FAQ: { q: string; a: string }[] = [
   {
     q: "How far is the Hanahan SC warehouse from the Port of Charleston?",
     a: `This building is the closest of our two buildings to the Port of Charleston terminals. Published drive distances from ${hanahanLocation.street}: ${leatherman.name} is ${leatherman.distance}, ${nct.name} is ${nct.distance}, ${wando.name} is ${wando.distance}, and ${greer.name} is ${greer.distance}. Both facilities sit within 25 miles of all three SC Ports Authority ocean terminals.`,
+  },
+  {
+    q: "Does C&C offer 3PL warehousing in Hanahan, SC?",
+    a: `${business.name} is a third-party logistics (3PL) warehouse near the Port of Charleston. The secondary building is ${hanahanLocation.sqft} sq ft at ${hanahanLocation.street}, ${hanahanLocation.city}, ${hanahanLocation.state} ${hanahanLocation.postal}. Both facilities are US Customs Bonded. ${business.name} is a CBP Class 3 bonded warehouse and a CBP-designated General Order facility in ${ladsonLocation.city} and ${hanahanLocation.city}, closer to the port terminals — the shortest drayage runs in our network. The company has been family-run since ${business.foundedYear}. Services at this address are the ten already listed on the site: ${serviceLinks.map((s) => s.label).join(", ")}.`,
   },
   {
     q: "Is the Hanahan SC warehouse space for lease?",
@@ -185,8 +191,8 @@ export default function HanahanLocationPage() {
               maxWidth: 760,
             }}
           >
-            If you are comparing a lease with an operating warehouse, the
-            guide to{" "}
+            If you are comparing a lease with the {hanahanLocation.query}, this
+            is an operating warehouse, not space for lease. The guide to{" "}
             <Link href={warehouseSpaceGuidePath} style={linkStyle}>
               warehouse space in Ladson and Hanahan
             </Link>{" "}
@@ -264,11 +270,24 @@ export default function HanahanLocationPage() {
               maxWidth: 720,
             }}
           >
-            The {hanahanLocation.query} at {hanahanLocation.street} is the
-            closest of our two buildings to the Port of Charleston terminals.
-            Published drive distances from this address: {leatherman.name} is{" "}
-            {leatherman.distance}, {nct.name} is {nct.distance}, and{" "}
-            {wando.name} is {wando.distance}. {greer.name} is {greer.distance}.
+            The {hanahanLocation.query} at {hanahanLocation.street},{" "}
+            {hanahanLocation.city}, {hanahanLocation.state}{" "}
+            {hanahanLocation.postal} is the {hanahanLocation.sqft} sq ft
+            secondary building, the closest of our two buildings to the Port
+            of Charleston terminals. Published drive distances from this
+            address: {leatherman.name} is {leatherman.distance}, {nct.name} is{" "}
+            {nct.distance}, and {wando.name} is {wando.distance}. {greer.name}{" "}
+            is {greer.distance}. Both facilities sit within 25 miles of all
+            three SC Ports Authority ocean terminals. The primary building is
+            the{" "}
+            <Link href={ladsonLocation.path} style={linkStyle}>
+              {ladsonLocation.query}
+            </Link>
+            . Both addresses are on the{" "}
+            <Link href={locationsPath} style={linkStyle}>
+              locations
+            </Link>{" "}
+            page.
           </p>
           <p
             style={{
@@ -280,8 +299,8 @@ export default function HanahanLocationPage() {
               maxWidth: 720,
             }}
           >
-            That proximity matters for the terminal moves handled at this
-            building.{" "}
+            Those terminal runs are the inbound for warehousing and 3PL on
+            this floor.{" "}
             <Link href="/services/drayage" style={linkStyle}>
               Drayage
             </Link>{" "}
@@ -298,12 +317,30 @@ export default function HanahanLocationPage() {
             <Link href="/services/devanning" style={linkStyle}>
               Devanning
             </Link>{" "}
-            is the unload after that dray.{" "}
+            is the unload after that dray. When one inbound ocean container
+            has to become several outbound shipments, that split is{" "}
+            <Link href="/services/deconsolidation" style={linkStyle}>
+              deconsolidation
+            </Link>
+            . Imported cargo held on bond is{" "}
+            <Link href="/services/bonded-storage" style={linkStyle}>
+              bonded storage
+            </Link>
+            . Unclaimed freight is{" "}
+            <Link href="/services/general-order" style={linkStyle}>
+              General Order
+            </Link>{" "}
+            storage at this CBP-designated facility.{" "}
             <Link href="/services/overweight-reworking" style={linkStyle}>
               Overweight reworking
             </Link>{" "}
-            can be handled here, with direct moves from those terminals. The
-            operation is the{" "}
+            can be handled here, with direct moves from those terminals.
+            Amazon-bound freight can use{" "}
+            <Link href="/services/fba-prep" style={linkStyle}>
+              Amazon FBA prep
+            </Link>
+            , already listed for this address. The same services, run as one
+            operation, are the{" "}
             <Link href={threePlPath} style={linkStyle}>
               3PL warehouse in Charleston
             </Link>
@@ -510,7 +547,7 @@ export default function HanahanLocationPage() {
               maxWidth: 720,
             }}
           >
-            The same ten services, when a load is handled in Hanahan.
+            The same ten services, booked at the {hanahanLocation.query}.
           </h2>
           <p
             style={{
@@ -522,7 +559,8 @@ export default function HanahanLocationPage() {
               maxWidth: 720,
             }}
           >
-            These are the services already listed on the site. The{" "}
+            These are the services already listed on the site — 3PL
+            warehousing from this building. The{" "}
             <Link href="/facility" style={linkStyle}>
               facility page
             </Link>{" "}
