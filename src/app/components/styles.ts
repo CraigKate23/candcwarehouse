@@ -285,6 +285,13 @@ export const threePlGuidePath =
 export const warehouseSpaceGuidePath =
   "/guides/warehouse-space-ladson-hanahan-sc";
 
+// Guide that explains a CBP Class 3 bonded warehouse at the Port of
+// Charleston in plain language, using only facts already published on
+// /services/bonded-storage, /services/general-order, /facility, /faq,
+// the location pages, and the related service pages. No rate is added.
+export const bondedGuidePath =
+  "/guides/bonded-warehouse-charleston-sc";
+
 // The ten services on the homepage, in that order.
 export const serviceLinks: { label: string; href: string }[] = [
   { label: "Bonded storage", href: "/services/bonded-storage" },
@@ -376,6 +383,14 @@ export const guides = [
       label: "3PL warehouse in Charleston, SC",
       href: threePlPath,
     },
+  },
+  {
+    path: bondedGuidePath,
+    title: "What a Class 3 bonded warehouse is at the Port of Charleston",
+    summary:
+      "Hold imported cargo on bond so duty is not owed until it is entered for consumption. C&C Warehouse is a CBP-designated Class 3 bonded warehouse — an importer's private bonded warehouse — in Ladson and Hanahan, near the Port of Charleston.",
+    footerLabel: "Bonded warehouse",
+    service: serviceByHref("/services/bonded-storage"),
   },
 ] as const;
 
