@@ -3,6 +3,7 @@ import Link from "next/link";
 import { HanahanLink } from "../../components/HanahanLink";
 import { LadsonLink } from "../../components/LadsonLink";
 import {
+  bondedGuidePath,
   business,
   buttonPrimary,
   buttonSecondary,
@@ -395,7 +396,16 @@ export default function BondedStoragePage() {
             Class 3 bonded warehouse — the importer&rsquo;s private bonded
             classification — family-run since {business.foundedYear}. Bonded
             storage runs at the <LadsonLink>{ladsonLocation.query}</LadsonLink>{" "}
-            and the <HanahanLink>{hanahanLocation.query}</HanahanLink>.
+            and the <HanahanLink>{hanahanLocation.query}</HanahanLink>. A
+            plain-language walkthrough of Class 3 bonded storage at the Port
+            of Charleston is the{" "}
+            <Link
+              href={bondedGuidePath}
+              style={{ color: colors.accent, textDecoration: "underline" }}
+            >
+              bonded warehouse Charleston SC
+            </Link>{" "}
+            guide.
           </p>
 
           <div
