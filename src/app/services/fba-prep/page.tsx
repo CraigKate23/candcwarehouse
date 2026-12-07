@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { HanahanLink } from "../../components/HanahanLink";
 import { LadsonLink } from "../../components/LadsonLink";
+import { FaqList, JsonLd, faqJsonLd } from "../../components/service-blocks";
 import {
   business,
+  businessHours,
   buttonPrimary,
   buttonSecondary,
   cardStyle,
@@ -25,12 +27,18 @@ import {
 // or hire a third party. Pricing is intentionally NOT published
 // (Greg's call, 7/12/26) — quote-driven like every other service page.
 
+// 49 characters. Leads with the query; brand is business.name.
+// `absolute` keeps the layout template from appending the name again.
+const TITLE = "Amazon FBA Prep in Charleston, SC | C&C Warehouse";
+// 144 characters. Same lead phrase, then the prep-center query.
+const DESCRIPTION =
+  "Amazon FBA Prep in Charleston, SC at C&C Warehouse, an FBA prep center near the Port of Charleston. FNSKU labeling, polybagging, and forwarding.";
+
 export const metadata: Metadata = {
   title: {
-    absolute: "Amazon FBA Prep Charleston SC | Devan & Forward | C&C",
+    absolute: TITLE,
   },
-  description:
-    "FBA prep, FNSKU labeling, polybagging, and forwarding at C&C Warehouse in Ladson, SC — minutes from the Port of Charleston. Amazon ended its FBA prep services in January 2026; we devan your container, prep to Amazon's spec, and forward to the FC.",
+  description: DESCRIPTION,
   alternates: {
     canonical: "/services/fba-prep",
   },
@@ -39,9 +47,8 @@ export const metadata: Metadata = {
     siteName: business.name,
     locale: "en_US",
     url: "/services/fba-prep",
-    title: "Amazon FBA Prep Charleston SC | Devan & Forward | C&C",
-    description:
-      "Container devan + FBA prep + forwarding in one facility, minutes from the Port of Charleston. Inspection, FNSKU labeling, polybagging, bundling — prepped to Amazon's spec inside a CBP Class 3 bonded warehouse.",
+    title: TITLE,
+    description: DESCRIPTION,
     images: [
       {
         url: "/images/og-default.jpg",
@@ -60,12 +67,21 @@ const serviceJsonLd = {
   "@type": "Service",
   "@id": "https://www.candcwarehouse.com/services/fba-prep#service",
   "serviceType": "Amazon FBA Prep",
-  "name": "Amazon FBA Prep at the Port of Charleston",
+  "name": "Amazon FBA Prep in Charleston, SC",
+  "description": DESCRIPTION,
   "url": "https://www.candcwarehouse.com/services/fba-prep",
   "provider": {
     "@id": "https://www.candcwarehouse.com/#localbusiness"
   },
   "areaServed": [
+    {
+      "@type": "City",
+      "name": "Ladson"
+    },
+    {
+      "@type": "City",
+      "name": "Hanahan"
+    },
     {
       "@type": "City",
       "name": "Charleston"
@@ -131,86 +147,66 @@ const WHEN_TO_USE: { label: string; body: string }[] = [
   },
 ];
 
-const FAQ: { q: string; a: React.ReactNode }[] = [
+// Plain-text answers. FaqList and faqJsonLd both read this array, so the
+// visible FAQ and the FAQPage JSON-LD stay the same strings. Every clause
+// is already published on this page, the location pages, /facility, /faq,
+// /services/pick-pack, /services/deconsolidation, or /services/bonded-storage.
+function oceanMiles(
+  drives: readonly { label: string; name: string; about: string }[],
+) {
+  return drives
+    .filter((drive) => drive.label !== "Inland Port Greer")
+    .map((drive) => `${drive.name} is ${drive.about}`)
+    .join(", ");
+}
+
+const FAQ: { q: string; a: string }[] = [
   {
     q: "What did Amazon change in 2026?",
-    a: (
-      <>
-        As of January 1, 2026, Amazon no longer labels, bags, or preps
-        inventory at its US fulfillment centers. Everything you send must
-        arrive prepped to spec — or it doesn&rsquo;t qualify for damage
-        reimbursement. Amazon&rsquo;s own guidance to sellers is to prep it
-        yourself or hire a third-party prep provider. That&rsquo;s us.
-      </>
-    ),
+    a: "As of January 1, 2026, Amazon no longer labels, bags, or preps inventory at its US fulfillment centers. Everything you send must arrive prepped to spec — or it doesn't qualify for damage reimbursement. Amazon's own guidance to sellers is to prep it yourself or hire a third-party prep provider. That's us.",
+  },
+  {
+    q: "Where do you do Amazon FBA prep in Charleston, SC?",
+    a: `Amazon FBA prep in Charleston, SC runs at two buildings. The primary building is the ${ladsonLocation.query}, ${ladsonLocation.sqft} sq ft at ${ladsonLocation.street}, ${ladsonLocation.city}, ${ladsonLocation.state} ${ladsonLocation.postal}. The secondary building is the ${hanahanLocation.query}, ${hanahanLocation.sqft} sq ft at ${hanahanLocation.street}, ${hanahanLocation.city}, ${hanahanLocation.state} ${hanahanLocation.postal}. Together the buildings are 90,000+ sq ft. C&C is a CBP Class 3 bonded warehouse in both cities. Both facilities sit within 25 miles of all three SC Ports Authority ocean terminals.`,
+  },
+  {
+    q: "How far is the FBA prep center from the Port of Charleston?",
+    a: `Published drive distances from ${ladsonLocation.city}: ${oceanMiles(ladsonLocation.drives)}. From ${hanahanLocation.city}: ${oceanMiles(hanahanLocation.drives)}. Both facilities sit within 25 miles of all three SC Ports Authority ocean terminals. ${hanahanLocation.city} is closer to the port terminals — the shortest drayage runs in our network.`,
   },
   {
     q: "Do you work with new Amazon sellers?",
-    a: (
-      <>
-        Yes. No setup fee and no monthly minimum to start. Per-unit pricing
-        is tiered by monthly volume — tell us what you sell and how it
-        arrives, and you&rsquo;ll have a quote the same day.
-      </>
-    ),
+    a: "Yes. No setup fee and no monthly minimum to start. Per-unit pricing is tiered by monthly volume — tell us what you sell and how it arrives, and you'll have a quote the same day.",
   },
   {
     q: "Can you prep directly out of my import container?",
-    a: (
-      <>
-        That&rsquo;s the point. We devan with a piece-count audit, flag
-        damage with photos, prep what&rsquo;s sellable, and forward it to
-        Amazon — one facility, one invoice.{" "}
-        <Link
-          href="/services/devanning"
-          style={{ color: colors.accent, textDecoration: "underline" }}
-        >
-          Container devanning in Charleston
-        </Link>
-      </>
-    ),
+    a: "That's the point. We devan with a piece-count audit, flag damage with photos, prep what's sellable, and forward it to Amazon — one facility, one invoice.",
+  },
+  {
+    q: "Is pick and pack the same as Amazon FBA prep?",
+    a: "No. FBA prep is labeling, polybagging, and forwarding to Amazon's network to Amazon's spec. Pick and pack is your orders to your customers or DCs. Both can run in the same building. They are booked as different work.",
+  },
+  {
+    q: "Is container deconsolidation the same as FBA prep?",
+    a: "No. Container deconsolidation breaks one inbound container or trailer into multiple outbound shipments — by customer, by store, or by region — on the warehouse floor in Ladson and Hanahan. Amazon FBA prep is inspection, FNSKU labeling, polybagging with suffocation warnings, bubble wrap, and bundling, then carton or pallet forwarding on Amazon partnered-carrier rates.",
   },
   {
     q: "What does Amazon require for polybags and labels?",
-    a: (
-      <>
-        Bags with a 5-inch or larger opening need a suffocation warning,
-        barcodes must scan through the bag, and every unit needs its FNSKU.
-        We treat Amazon&rsquo;s prep rules as production specs — it&rsquo;s
-        how our clients avoid inbound defect fees.
-      </>
-    ),
+    a: "Bags with a 5-inch or larger opening need a suffocation warning, barcodes must scan through the bag, and every unit needs its FNSKU. We treat Amazon's prep rules as production specs — it's how our clients avoid inbound defect fees.",
   },
   {
     q: "Can inventory stay on bond before going to FBA?",
-    a: (
-      <>
-        Yes — that&rsquo;s our Class 3 designation. Duty is owed when goods
-        enter for consumption, not while they sit here.{" "}
-        <Link
-          href="/services/bonded-storage"
-          style={{ color: colors.accent, textDecoration: "underline" }}
-        >
-          Bonded storage details here.
-        </Link>
-      </>
-    ),
+    a: "Yes — that's our Class 3 designation. Duty is owed when goods enter for consumption, not while they sit here.",
   },
   {
     q: "What kinds of products do you prep?",
-    a: (
-      <>
-        General merchandise — including the oversize, heavy, and automotive
-        product most prep centers refuse. We don&rsquo;t handle hazardous
-        materials, cold-chain, or live animals. If you&rsquo;re not sure
-        whether your product fits, call and we&rsquo;ll tell you straight.
-      </>
-    ),
+    a: "General merchandise — including the oversize, heavy, and automotive product most prep centers refuse. We don't handle hazardous materials, cold-chain, or live animals. If you're not sure whether your product fits, call and we'll tell you straight.",
+  },
+  {
+    q: "How do I request a quote for Amazon FBA prep?",
+    a: `No setup fee and no monthly minimum to start. Per-unit pricing is tiered by monthly volume — tell us what you sell and how it arrives, and you'll have a quote the same day. Call ${business.phoneDisplay}, email ${business.email}, or use the quote form. Hours published on the site are ${businessHours.display}`,
   },
 ];
 
-// FAQPage JSON-LD built verbatim from the on-page FAQ copy above
-// (plain-text mirror). Keep in sync if the FAQ answers change.
 // Breadcrumb structured data mirroring the visible Services / Amazon FBA prep trail.
 const breadcrumbJsonLd = {
   "@context": "https://schema.org",
@@ -237,61 +233,6 @@ const breadcrumbJsonLd = {
   ],
 };
 
-const faqJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "What did Amazon change in 2026?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "As of January 1, 2026, Amazon no longer labels, bags, or preps inventory at its US fulfillment centers. Everything you send must arrive prepped to spec — or it doesn't qualify for damage reimbursement. Amazon's own guidance to sellers is to prep it yourself or hire a third-party prep provider."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Do you work with new Amazon sellers?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. No setup fee and no monthly minimum to start. Per-unit pricing is tiered by monthly volume — tell us what you sell and how it arrives, and you'll have a quote the same day."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can you prep directly out of my import container?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. We devan with a piece-count audit, flag damage with photos, prep what's sellable, and forward it to Amazon — one facility, one invoice."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What does Amazon require for polybags and labels?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Bags with a 5-inch or larger opening need a suffocation warning, barcodes must scan through the bag, and every unit needs its FNSKU. We treat Amazon's prep rules as production specs — it's how our clients avoid inbound defect fees."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can inventory stay on bond before going to FBA?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes — that's our Class 3 designation. Duty is owed when goods enter for consumption, not while they sit here."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What kinds of products do you prep?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "General merchandise — including the oversize, heavy, and automotive product most prep centers refuse. We don't handle hazardous materials, cold-chain, or live animals. If you're not sure whether your product fits, call and we'll tell you straight."
-      }
-    }
-  ]
-};
-
 export default function FbaPrepPage() {
   return (
     <>
@@ -300,11 +241,7 @@ export default function FbaPrepPage() {
         id="service-jsonld"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
       />
-      <script
-        type="application/ld+json"
-        id="faq-jsonld"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-      />
+      <JsonLd id="faq-jsonld" data={faqJsonLd(FAQ)} />
       <script
         type="application/ld+json"
         id="breadcrumb-jsonld"
@@ -381,7 +318,8 @@ export default function FbaPrepPage() {
             inventory at its fulfillment centers — everything you send must
             arrive prepped. We inspect, label, bag, bundle, and forward your
             product to Amazon&rsquo;s network, from the same dock where your
-            container lands. Minutes from the Port of Charleston, at the{" "}
+            container lands. {business.name} is an FBA prep center near the
+            Port of Charleston. Minutes from the Port of Charleston, at the{" "}
             <LadsonLink>{ladsonLocation.query}</LadsonLink> and the{" "}
             <HanahanLink>{hanahanLocation.query}</HanahanLink>. C&amp;C is a
             CBP Class 3 bonded warehouse in both cities. That operation is
@@ -487,6 +425,47 @@ export default function FbaPrepPage() {
             after the terminal — drayage, devan, prep, and forwarding from
             one crew, so nothing gets re-handled and nothing gets lost
             between vendors.
+          </p>
+          <p
+            style={{
+              fontFamily: fonts.body,
+              fontSize: 16.5,
+              lineHeight: 1.65,
+              color: colors.steel,
+              marginTop: 14,
+              maxWidth: 720,
+            }}
+          >
+            The unload, with a piece-count audit, is{" "}
+            <Link
+              href="/services/devanning"
+              style={{ color: colors.accent, textDecoration: "underline" }}
+            >
+              container devanning in Charleston
+            </Link>
+            . Orders to your customers or DCs, rather than to Amazon, are{" "}
+            <Link
+              href="/services/pick-pack"
+              style={{ color: colors.accent, textDecoration: "underline" }}
+            >
+              pick and pack
+            </Link>
+            . A container that has to leave as several shipments — by
+            customer, store, or region — is{" "}
+            <Link
+              href="/services/deconsolidation"
+              style={{ color: colors.accent, textDecoration: "underline" }}
+            >
+              container deconsolidation
+            </Link>
+            . Send what you sell and how it arrives on the{" "}
+            <Link
+              href="/quote"
+              style={{ color: colors.accent, textDecoration: "underline" }}
+            >
+              quote form
+            </Link>
+            .
           </p>
 
           <ol
@@ -657,7 +636,17 @@ export default function FbaPrepPage() {
                   </Link>
                   ), prep it, and forward it — no second warehouse, no
                   freight leg between your devan provider and your prep
-                  center.
+                  center. Published miles from each building are in the{" "}
+                  <Link
+                    href={fbaGuidePath}
+                    style={{
+                      color: colors.accent,
+                      textDecoration: "underline",
+                    }}
+                  >
+                    Port of Charleston to Amazon FBA
+                  </Link>{" "}
+                  guide.
                 </>
               }
             />
@@ -707,74 +696,10 @@ export default function FbaPrepPage() {
         </div>
       </section>
 
-      {/* FAQ */}
-      <section
-        style={{
-          padding: "56px 0 72px",
-          background: colors.paperDeep,
-          borderTop: `1px solid ${colors.line}`,
-        }}
-      >
-        <div style={container}>
-          <div style={eyebrow}>FAQ</div>
-          <h2
-            style={{
-              fontFamily: fonts.heading,
-              fontSize: "clamp(26px, 3vw, 34px)",
-              fontWeight: 700,
-              marginTop: 10,
-              maxWidth: 720,
-            }}
-          >
-            Questions Amazon sellers usually ask first.
-          </h2>
-
-          <div
-            style={{
-              marginTop: 28,
-              display: "grid",
-              gap: 14,
-              maxWidth: 880,
-            }}
-          >
-            {FAQ.map((f) => (
-              <details
-                key={f.q}
-                style={{
-                  background: colors.paper,
-                  border: `1px solid ${colors.line}`,
-                  borderRadius: 12,
-                  padding: "18px 22px",
-                }}
-              >
-                <summary
-                  style={{
-                    fontFamily: fonts.heading,
-                    fontSize: 17,
-                    fontWeight: 600,
-                    color: colors.ink,
-                    cursor: "pointer",
-                    listStyle: "none",
-                  }}
-                >
-                  {f.q}
-                </summary>
-                <div
-                  style={{
-                    fontFamily: fonts.body,
-                    fontSize: 15,
-                    lineHeight: 1.65,
-                    color: colors.steel,
-                    marginTop: 12,
-                  }}
-                >
-                  {f.a}
-                </div>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
+      <FaqList
+        title="Questions about Amazon FBA prep in Charleston, SC."
+        items={FAQ}
+      />
 
       {/* CTA */}
       <section

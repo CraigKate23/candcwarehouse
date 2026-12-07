@@ -321,7 +321,7 @@ export default function PortOfCharlestonToAmazonFbaPage() {
             </Link>
             , and{" "}
             <Link href="/services/fba-prep" style={linkStyle}>
-              FBA prep
+              Amazon FBA prep in Charleston, SC
             </Link>{" "}
             pages. A rate is not printed here. Use the{" "}
             <Link href="/quote" style={linkStyle}>
