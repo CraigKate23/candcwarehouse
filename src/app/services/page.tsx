@@ -616,11 +616,13 @@ export default function ServicesPage() {
                       textDecoration: "none",
                     }}
                   >
-                    {s.id === "devanning"
-                      ? "Container devanning in Charleston →"
-                      : s.id === "deconsolidation"
-                        ? "Container deconsolidation in Charleston, SC →"
-                        : `Full ${s.title.toLowerCase()} details →`}
+                    {s.id === "bonded-storage"
+                      ? "Bonded warehouse in Charleston, SC →"
+                      : s.id === "devanning"
+                        ? "Container devanning in Charleston →"
+                        : s.id === "deconsolidation"
+                          ? "Container deconsolidation in Charleston, SC →"
+                          : `Full ${s.title.toLowerCase()} details →`}
                   </Link>
                 )}
               </article>
