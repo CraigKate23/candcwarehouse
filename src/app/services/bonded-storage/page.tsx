@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { HanahanLink } from "../../components/HanahanLink";
 import { LadsonLink } from "../../components/LadsonLink";
+import { FaqList, JsonLd, faqJsonLd } from "../../components/service-blocks";
 import {
   bondedGuidePath,
   business,
@@ -37,12 +38,23 @@ const placeholder = {
 // section, and an FAQ. Built for SEO depth on the highest-intent term
 // for C&C — "bonded warehouse" / "bonded storage" + Port of Charleston.
 
+const linkStyle = {
+  color: colors.accent,
+  textDecoration: "underline",
+} as const;
+
+// 46 characters. The exact query leads, then Class 3, then "| C&C".
+// `absolute` keeps the layout template from appending the business name.
+const TITLE = "Bonded Warehouse Charleston SC | Class 3 | C&C";
+// 153 characters. "bonded warehouse" and "Charleston, SC" lead.
+const DESCRIPTION =
+  "C&C is a CBP Class 3 bonded warehouse in Charleston, SC. Hold imported cargo on bond in Ladson, minutes from the port, and defer duty until you enter it.";
+
 export const metadata: Metadata = {
   title: {
-    absolute: "Customs Bonded Warehouse Charleston SC | Class 3 | C&C",
+    absolute: TITLE,
   },
-  description:
-    "C&C Warehouse is a CBP-designated Class 3 bonded warehouse in Ladson, SC, minutes from the Port of Charleston. Hold imported cargo on bond and defer duty until you're ready to enter the goods for consumption.",
+  description: DESCRIPTION,
   alternates: {
     canonical: "/services/bonded-storage",
   },
@@ -51,9 +63,8 @@ export const metadata: Metadata = {
     siteName: business.name,
     locale: "en_US",
     url: "/services/bonded-storage",
-    title: "Customs Bonded Warehouse Charleston SC | Class 3 | C&C",
-    description:
-      "CBP Class 3 bonded storage near the Port of Charleston. Defer duty, keep cargo under bond, release when you're ready.",
+    title: TITLE,
+    description: DESCRIPTION,
     images: [
       {
         url: "/images/og-default.jpg",
@@ -143,88 +154,46 @@ const WHEN_TO_USE: { label: string; body: string }[] = [
   },
 ];
 
-const FAQ: { q: string; a: React.ReactNode }[] = [
+// Visible FAQ and FAQPage JSON-LD both read this array.
+const FAQ: { q: string; a: string }[] = [
   {
     q: "What is a US Customs Bonded Warehouse?",
-    a: (
-      <>
-        A bonded warehouse is a facility approved and supervised by US Customs
-        and Border Protection (CBP) where imported merchandise can be stored
-        without paying import duty at the time of arrival. Duty is owed only
-        when the cargo is withdrawn for US consumption — or never, if it&rsquo;s
-        re-exported. C&amp;C operates as a CBP-designated Class 3 bonded
-        warehouse, which is the importer&rsquo;s private bonded warehouse
-        classification.
-      </>
-    ),
+    a: "A bonded warehouse is a facility approved and supervised by US Customs and Border Protection (CBP) where imported merchandise can be stored without paying import duty at the time of arrival. Duty is owed only when the cargo is withdrawn for US consumption — or never, if it's re-exported. C&C operates as a CBP-designated Class 3 bonded warehouse, which is the importer's private bonded warehouse classification.",
   },
   {
     q: "How long can cargo stay in a bonded warehouse?",
-    a: (
-      <>
-        Up to five years from the date of importation under the standard CBP
-        rule. That window covers nearly every legitimate use case — staging
-        inventory, deferring duty across a fiscal year, or holding cargo while
-        downstream paperwork resolves.
-      </>
-    ),
+    a: "Up to five years from the date of importation under the standard CBP rule. That window covers nearly every legitimate use case — staging inventory, deferring duty across a fiscal year, or holding cargo while downstream paperwork resolves.",
   },
   {
     q: "What's the difference between bonded storage and General Order (GO)?",
-    a: (
-      <>
-        Bonded storage is voluntary — the importer (or their broker) elects to
-        place cargo on bond. General Order is involuntary: when cargo sits at
-        the port unclaimed past the 15-day window, CBP moves it to a
-        GO-designated facility. C&amp;C handles both, and{" "}
-        <Link
-          href="/services/general-order"
-          style={{ color: colors.accent, textDecoration: "underline" }}
-        >
-          our GO services page
-        </Link>{" "}
-        covers the GO side specifically.
-      </>
-    ),
+    a: "Bonded storage is voluntary — the importer (or their broker) elects to place cargo on bond. General Order is involuntary: when cargo sits at the port unclaimed past the 15-day window, CBP moves it to a GO-designated facility. C&C handles both, and our GO services page covers the GO side specifically.",
   },
   {
     q: "Can I withdraw partial quantities?",
-    a: (
-      <>
-        Yes. Bonded inventory is tracked at the SKU / lot level, and CBP
-        permits partial withdrawals against the original entry. Pull a few
-        pallets for a domestic order, leave the rest on bond.
-      </>
-    ),
+    a: "Yes. Bonded inventory is tracked at the SKU / lot level, and CBP permits partial withdrawals against the original entry. Pull a few pallets for a domestic order, leave the rest on bond.",
   },
   {
     q: "Do you handle the CBP paperwork?",
-    a: (
-      <>
-        We coordinate with your customs broker on the entry, withdrawal, and
-        re-export documentation, and we maintain the warehouse-side
-        recordkeeping CBP requires (receipt, location, withdrawal, balance).
-        If you don&rsquo;t already have a broker we can recommend one familiar
-        with the Port of Charleston.
-      </>
-    ),
+    a: "We coordinate with your customs broker on the entry, withdrawal, and re-export documentation, and we maintain the warehouse-side recordkeeping CBP requires (receipt, location, withdrawal, balance). If you don't already have a broker we can recommend one familiar with the Port of Charleston.",
   },
   {
     q: "What kinds of cargo do you accept on bond?",
-    a: (
-      <>
-        General merchandise — palletized goods, floor-loaded containers,
-        overweights, automotive parts, consumer goods, industrial equipment.
-        We don&rsquo;t handle hazardous materials, cold-chain, or live animals.
-        If you&rsquo;re not sure whether your cargo fits, call and we&rsquo;ll
-        tell you straight.
-      </>
-    ),
+    a: "General merchandise — palletized goods, floor-loaded containers, overweights, automotive parts, consumer goods, industrial equipment. We don't handle hazardous materials, cold-chain, or live animals. If you're not sure whether your cargo fits, call and we'll tell you straight.",
+  },
+  {
+    q: "Where is the bonded warehouse in Charleston, SC?",
+    a: `Bonded storage runs at ${ladsonLocation.street}, ${ladsonLocation.city}, ${ladsonLocation.state} ${ladsonLocation.postal} and at ${hanahanLocation.street}, ${hanahanLocation.city}, ${hanahanLocation.state} ${hanahanLocation.postal}. C&C is a CBP-designated Class 3 bonded warehouse — the importer's private bonded warehouse — in ${ladsonLocation.city} and ${hanahanLocation.city}, minutes from the Port of Charleston. The company has been family-run since ${business.foundedYear}.`,
+  },
+  {
+    q: "Can an overweight container be reworked while the cargo stays on bond?",
+    a: "Yes. C&C is a CBP-designated Class 3 bonded warehouse, so an overweight rework can happen under bond without breaking the bond status.",
+  },
+  {
+    q: "Can you devan a bonded container without breaking the bond?",
+    a: "Yes. C&C is a CBP-designated Class 3 bonded warehouse, so bonded containers can be devanned under bond into bonded inventory without breaking the bond.",
   },
 ];
 
-// FAQPage JSON-LD built verbatim from the on-page FAQ copy below
-// (plain-text mirror). Keep in sync if the FAQ answers change.
 // Breadcrumb structured data mirroring the visible Services / Bonded storage trail.
 const breadcrumbJsonLd = {
   "@context": "https://schema.org",
@@ -251,61 +220,6 @@ const breadcrumbJsonLd = {
   ],
 };
 
-const faqJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "What is a US Customs Bonded Warehouse?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "A bonded warehouse is a facility approved and supervised by US Customs and Border Protection (CBP) where imported merchandise can be stored without paying import duty at the time of arrival. Duty is owed only when the cargo is withdrawn for US consumption — or never, if it's re-exported. C&C operates as a CBP-designated Class 3 bonded warehouse, which is the importer's private bonded warehouse classification."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How long can cargo stay in a bonded warehouse?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Up to five years from the date of importation under the standard CBP rule. That window covers nearly every legitimate use case — staging inventory, deferring duty across a fiscal year, or holding cargo while downstream paperwork resolves."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What's the difference between bonded storage and General Order (GO)?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Bonded storage is voluntary — the importer (or their broker) elects to place cargo on bond. General Order is involuntary: when cargo sits at the port unclaimed past the 15-day window, CBP moves it to a GO-designated facility. C&C handles both."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can I withdraw partial quantities?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. Bonded inventory is tracked at the SKU / lot level, and CBP permits partial withdrawals against the original entry. Pull a few pallets for a domestic order, leave the rest on bond."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Do you handle the CBP paperwork?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "We coordinate with your customs broker on the entry, withdrawal, and re-export documentation, and we maintain the warehouse-side recordkeeping CBP requires (receipt, location, withdrawal, balance). If you don't already have a broker we can recommend one familiar with the Port of Charleston."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What kinds of cargo do you accept on bond?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "General merchandise — palletized goods, floor-loaded containers, overweights, automotive parts, consumer goods, industrial equipment. We don't handle hazardous materials, cold-chain, or live animals. If you're not sure whether your cargo fits, call and we'll tell you straight."
-      }
-    }
-  ]
-};
-
 export default function BondedStoragePage() {
   return (
     <>
@@ -314,11 +228,7 @@ export default function BondedStoragePage() {
         id="service-jsonld"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
       />
-      <script
-        type="application/ld+json"
-        id="faq-jsonld"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-      />
+      <JsonLd id="faq-jsonld" data={faqJsonLd(FAQ)} />
       <script
         type="application/ld+json"
         id="breadcrumb-jsonld"
@@ -366,7 +276,7 @@ export default function BondedStoragePage() {
               maxWidth: 880,
             }}
           >
-            Customs Bonded Warehouse in Charleston, SC
+            Bonded Warehouse in Charleston, SC
           </h1>
           <p
             style={{
@@ -396,16 +306,44 @@ export default function BondedStoragePage() {
             Class 3 bonded warehouse — the importer&rsquo;s private bonded
             classification — family-run since {business.foundedYear}. Bonded
             storage runs at the <LadsonLink>{ladsonLocation.query}</LadsonLink>{" "}
-            and the <HanahanLink>{hanahanLocation.query}</HanahanLink>. A
-            plain-language walkthrough of Class 3 bonded storage at the Port
-            of Charleston is the{" "}
-            <Link
-              href={bondedGuidePath}
-              style={{ color: colors.accent, textDecoration: "underline" }}
-            >
-              bonded warehouse Charleston SC
+            and the <HanahanLink>{hanahanLocation.query}</HanahanLink>.
+          </p>
+          <p
+            style={{
+              fontFamily: fonts.body,
+              fontSize: 18,
+              lineHeight: 1.65,
+              color: colors.steel,
+              marginTop: 16,
+              maxWidth: 760,
+            }}
+          >
+            On this floor,{" "}
+            <Link href="/services/general-order" style={linkStyle}>
+              General Order
             </Link>{" "}
-            guide.
+            is the involuntary hold when freight goes unclaimed,{" "}
+            <Link href="/services/overweight-reworking" style={linkStyle}>
+              overweight container reworking
+            </Link>{" "}
+            can stay under bond, and{" "}
+            <Link href="/services/devanning" style={linkStyle}>
+              container devanning
+            </Link>{" "}
+            unloads a bonded container into bonded inventory. A plain-language
+            walkthrough is{" "}
+            <Link href={bondedGuidePath} style={linkStyle}>
+              how bonded warehouses work at the Port of Charleston
+            </Link>
+            . To scope a stay,{" "}
+            <Link href="/quote" style={linkStyle}>
+              request a quote
+            </Link>{" "}
+            or{" "}
+            <Link href="/contact" style={linkStyle}>
+              contact
+            </Link>{" "}
+            the warehouse.
           </p>
 
           <div
@@ -709,74 +647,10 @@ export default function BondedStoragePage() {
         </div>
       </section>
 
-      {/* FAQ */}
-      <section
-        style={{
-          padding: "56px 0 72px",
-          background: colors.paperDeep,
-          borderTop: `1px solid ${colors.line}`,
-        }}
-      >
-        <div style={container}>
-          <div style={eyebrow}>FAQ</div>
-          <h2
-            style={{
-              fontFamily: fonts.heading,
-              fontSize: "clamp(26px, 3vw, 34px)",
-              fontWeight: 700,
-              marginTop: 10,
-              maxWidth: 720,
-            }}
-          >
-            Questions importers usually ask first.
-          </h2>
-
-          <div
-            style={{
-              marginTop: 28,
-              display: "grid",
-              gap: 14,
-              maxWidth: 880,
-            }}
-          >
-            {FAQ.map((f) => (
-              <details
-                key={f.q}
-                style={{
-                  background: colors.paper,
-                  border: `1px solid ${colors.line}`,
-                  borderRadius: 12,
-                  padding: "18px 22px",
-                }}
-              >
-                <summary
-                  style={{
-                    fontFamily: fonts.heading,
-                    fontSize: 17,
-                    fontWeight: 600,
-                    color: colors.ink,
-                    cursor: "pointer",
-                    listStyle: "none",
-                  }}
-                >
-                  {f.q}
-                </summary>
-                <div
-                  style={{
-                    fontFamily: fonts.body,
-                    fontSize: 15,
-                    lineHeight: 1.65,
-                    color: colors.steel,
-                    marginTop: 12,
-                  }}
-                >
-                  {f.a}
-                </div>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
+      <FaqList
+        title="Questions importers usually ask first."
+        items={FAQ}
+      />
 
       {/* CTA */}
       <section

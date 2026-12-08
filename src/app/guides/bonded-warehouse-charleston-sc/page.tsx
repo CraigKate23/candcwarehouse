@@ -33,14 +33,14 @@ const PATH = bondedGuidePath;
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "https://www.candcwarehouse.com";
 
-// 46 characters. The query leads, then Class 3, then the "| C&C" suffix
-// used on the other guides. `absolute` keeps the layout template from
+// 58 characters. A how-to title, so this guide does not use the commercial
+// query as its document title. `absolute` keeps the layout template from
 // appending the full business name.
-const TITLE = "Bonded Warehouse Charleston SC | Class 3 | C&C";
-// 151 characters.
+const TITLE = "How Bonded Warehouses Work at the Port of Charleston | C&C";
+// 134 characters.
 const DESCRIPTION =
-  "Bonded warehouse Charleston SC. CBP bonded storage at a Class 3 warehouse, Port of Charleston. Duty is deferred until withdrawal. No rate is published.";
-const H1 = "What a Class 3 bonded warehouse is at the Port of Charleston";
+  "How a Class 3 bonded warehouse works at the Port of Charleston. Duty is deferred until withdrawal. No rate is published on this guide.";
+const H1 = "How bonded warehouses work at the Port of Charleston";
 
 // Printed in the hero. The guides hub card repeats these two sentences.
 const SUMMARY_A =
@@ -289,7 +289,11 @@ export default function BondedWarehouseCharlestonGuidePage() {
               maxWidth: 760,
             }}
           >
-            {SUMMARY_B} The company is {business.legalName}, family-run since{" "}
+            {SUMMARY_B} The service is the{" "}
+            <Link href="/services/bonded-storage" style={linkStyle}>
+              bonded warehouse in Charleston, SC
+            </Link>
+            . The company is {business.legalName}, family-run since{" "}
             {business.foundedYear}. The primary building is the{" "}
             <Link href={ladsonLocation.path} style={linkStyle}>
               {ladsonLocation.query}
@@ -301,11 +305,7 @@ export default function BondedWarehouseCharlestonGuidePage() {
             </Link>
             , {hanahanLocation.sqft} sq ft at {hanahanLocation.street},{" "}
             {hanahanLocation.city}. Together the buildings are 90,000+ sq ft.
-            Both are US Customs Bonded. This page restates{" "}
-            <Link href="/services/bonded-storage" style={linkStyle}>
-              bonded storage
-            </Link>
-            . The same buildings are the{" "}
+            Both are US Customs Bonded. The same buildings are the{" "}
             <Link href={threePlPath} style={linkStyle}>
               3PL warehouse in Charleston, SC
             </Link>
@@ -664,9 +664,9 @@ export default function BondedWarehouseCharlestonGuidePage() {
           <div style={eyebrow}>Related pages</div>
           <h2 style={h2Style}>The pages this walkthrough is drawn from.</h2>
           <p style={ledeStyle}>
-            The service page is{" "}
+            The service page is the{" "}
             <Link href="/services/bonded-storage" style={linkStyle}>
-              bonded storage
+              bonded warehouse in Charleston, SC
             </Link>
             . The involuntary hold is{" "}
             <Link href="/services/general-order" style={linkStyle}>

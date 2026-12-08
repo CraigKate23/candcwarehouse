@@ -386,7 +386,7 @@ export const guides = [
   },
   {
     path: bondedGuidePath,
-    title: "What a Class 3 bonded warehouse is at the Port of Charleston",
+    title: "How bonded warehouses work at the Port of Charleston",
     summary:
       "Hold imported cargo on bond so duty is not owed until it is entered for consumption. C&C Warehouse is a CBP-designated Class 3 bonded warehouse — an importer's private bonded warehouse — in Ladson and Hanahan, near the Port of Charleston.",
     footerLabel: "Bonded warehouse",
