@@ -274,7 +274,7 @@ export default function TransloadingPage() {
             {ladsonLocation.sqft} sq ft at {ladsonLocation.street},{" "}
             {ladsonLocation.city}, {ladsonLocation.state}{" "}
             {ladsonLocation.postal}. The{" "}
-            <HanahanLink>{hanahanLocation.facilityName}</HanahanLink>,{" "}
+            <HanahanLink>Hanahan, SC warehouse</HanahanLink>,{" "}
             {hanahanLocation.sqft} sq ft at {hanahanLocation.street},{" "}
             {hanahanLocation.city}, {hanahanLocation.state}{" "}
             {hanahanLocation.postal}, is closer to the port terminals — the

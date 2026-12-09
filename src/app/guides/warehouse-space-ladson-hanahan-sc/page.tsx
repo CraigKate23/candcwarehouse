@@ -586,8 +586,9 @@ export default function WarehouseSpaceLadsonHanahanPage() {
               facility page
             </Link>{" "}
             states that both buildings sit within 25 miles of all three.{" "}
+            The{" "}
             <Link href={hanahanLocation.path} style={linkStyle}>
-              {hanahanLocation.city}
+              Hanahan, SC warehouse
             </Link>{" "}
             is closer to the port terminals — the shortest drayage runs in
             our network. From {hanahanLocation.street}, {hanahanLocation.city}:{" "}

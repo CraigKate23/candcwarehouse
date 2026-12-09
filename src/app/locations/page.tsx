@@ -318,7 +318,9 @@ function LocationCard({
             textUnderlineOffset: 3,
           }}
         >
-          {location.query}
+          {location.path === hanahanLocation.path
+            ? "Hanahan, SC warehouse"
+            : location.query}
         </Link>
         <h3
           style={{
