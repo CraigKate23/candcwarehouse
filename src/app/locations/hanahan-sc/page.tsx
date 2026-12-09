@@ -28,11 +28,12 @@ const SITE_URL =
 
 const [wando, nct, leatherman, greer] = hanahanLocation.drives;
 
-// 59 characters: the query, then Port of Charleston, then 3PL and bonded.
-const TITLE = `${hanahanLocation.heading} near Port of Charleston | 3PL & Bonded`;
-// 159 characters. Distances are the published Hanahan figures. Square
-// footage and the street stay on the page; they do not fit here with 3PL.
-const DESCRIPTION = `${hanahanLocation.query}: operating 3PL, CBP Class 3 bonded and GO warehousing near the Port of Charleston, not space for lease. ${leatherman.label} ${leatherman.distance}, ${nct.label} ${nct.distance}.`;
+// 50 characters. The query stays first, then services for businesses,
+// so the result is an operating warehouse rather than a lease listing.
+const TITLE = "Hanahan SC Warehouse Services for Businesses | C&C";
+// 158 characters. Street, square footage, Class 3, and GO are the
+// Hanahan facts already on this page. No new distance is added here.
+const DESCRIPTION = `${hanahanLocation.query} services for businesses in ${hanahanLocation.city}, ${hanahanLocation.state}. ${hanahanLocation.sqft} sq ft at ${hanahanLocation.street}. CBP Class 3 bonded and GO, not space for lease.`;
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -57,6 +58,10 @@ export const metadata: Metadata = {
 };
 
 const FAQ: { q: string; a: string }[] = [
+  {
+    q: "What warehouse services does C&C offer businesses in Hanahan, SC?",
+    a: `Warehouse services for businesses in ${hanahanLocation.city}, ${hanahanLocation.state} run from the ${hanahanLocation.sqft} sq ft building at ${hanahanLocation.street}, ${hanahanLocation.city}, ${hanahanLocation.state} ${hanahanLocation.postal}. This is an operating warehouse, not space for lease. Services at this address are the ten already listed on the site: ${serviceLinks.map((s) => s.label).join(", ")}. Both facilities are US Customs Bonded. ${business.name} is a CBP Class 3 bonded warehouse and a CBP-designated General Order facility in ${ladsonLocation.city} and ${hanahanLocation.city}. The company has been family-run since ${business.foundedYear}.`,
+  },
   {
     q: "How far is the Hanahan SC warehouse from the Port of Charleston?",
     a: `This building is the closest of our two buildings to the Port of Charleston terminals. Published drive distances from ${hanahanLocation.street}: ${leatherman.name} is ${leatherman.distance}, ${nct.name} is ${nct.distance}, ${wando.name} is ${wando.distance}, and ${greer.name} is ${greer.distance}. Both facilities sit within 25 miles of all three SC Ports Authority ocean terminals.`,
@@ -166,7 +171,8 @@ export default function HanahanLocationPage() {
               maxWidth: 760,
             }}
           >
-            {hanahanLocation.warehousing} — {hanahanLocation.sqft} sq ft at{" "}
+            Warehouse services for businesses in {hanahanLocation.city},{" "}
+            {hanahanLocation.state} — {hanahanLocation.sqft} sq ft at{" "}
             {hanahanLocation.street}.
           </h2>
           <p
@@ -180,6 +186,39 @@ export default function HanahanLocationPage() {
             }}
           >
             {hanahanOperatingLine}
+          </p>
+          <p
+            style={{
+              fontFamily: fonts.body,
+              fontSize: 18,
+              lineHeight: 1.65,
+              color: colors.steel,
+              marginTop: 14,
+              maxWidth: 760,
+            }}
+          >
+            Importers use this floor for the services already listed on the
+            site, including{" "}
+            <Link href="/services/bonded-storage" style={linkStyle}>
+              bonded storage
+            </Link>
+            ,{" "}
+            <Link href="/services/general-order" style={linkStyle}>
+              General Order storage
+            </Link>
+            ,{" "}
+            <Link href="/services/devanning" style={linkStyle}>
+              devanning
+            </Link>
+            ,{" "}
+            <Link href="/services/drayage" style={linkStyle}>
+              drayage
+            </Link>
+            , and{" "}
+            <Link href="/services/cross-dock" style={linkStyle}>
+              cross-dock
+            </Link>
+            , plus the rest of the ten below.
           </p>
           <p
             style={{
@@ -531,6 +570,7 @@ export default function HanahanLocationPage() {
             <Fact label="Role" value={hanahanLocation.badge} />
             <Fact label="Bond" value="US Customs Bonded" />
             <Fact label="General Order" value="CBP-designated" />
+            <Fact label="Family-run since" value={`${business.foundedYear}`} />
           </div>
         </div>
       </section>
@@ -547,7 +587,7 @@ export default function HanahanLocationPage() {
               maxWidth: 720,
             }}
           >
-            The same ten services, booked at the {hanahanLocation.query}.
+            The same ten services, booked at the Hanahan, SC warehouse.
           </h2>
           <p
             style={{
