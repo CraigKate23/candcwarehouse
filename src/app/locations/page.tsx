@@ -320,7 +320,7 @@ function LocationCard({
         >
           {location.path === hanahanLocation.path
             ? "Hanahan, SC warehouse"
-            : location.query}
+            : "Ladson, SC warehouse"}
         </Link>
         <h3
           style={{

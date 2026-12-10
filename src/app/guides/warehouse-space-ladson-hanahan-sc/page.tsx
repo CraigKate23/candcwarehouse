@@ -592,8 +592,11 @@ export default function WarehouseSpaceLadsonHanahanPage() {
             </Link>{" "}
             is closer to the port terminals — the shortest drayage runs in
             our network. From {hanahanLocation.street}, {hanahanLocation.city}:{" "}
-            {hanahanMiles}. From {ladsonLocation.street}, {ladsonLocation.city}:{" "}
-            {ladsonMiles}.
+            {hanahanMiles}. From the{" "}
+            <Link href={ladsonLocation.path} style={linkStyle}>
+              Ladson, SC warehouse
+            </Link>{" "}
+            at {ladsonLocation.street}, {ladsonLocation.city}: {ladsonMiles}.
           </p>
           <p style={ledeStyle}>
             The ranges the drayage page prints for both buildings are Wando
