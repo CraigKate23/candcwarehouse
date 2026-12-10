@@ -26,9 +26,12 @@ const PATH = ladsonLocation.path;
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "https://www.candcwarehouse.com";
 
-// 58 characters: the query, then Port of Charleston, then 3PL and bonded.
-const TITLE = `${ladsonLocation.heading} near Port of Charleston | 3PL & Bonded`;
-const DESCRIPTION = `${ladsonLocation.query}: operating 3PL, CBP Class 3 bonded and GO warehousing near the Port of Charleston, not space for lease. ${ladsonLocation.sqft} sq ft at ${ladsonLocation.street}.`;
+// 49 characters. The query stays first, then services for businesses,
+// so the result is an operating warehouse rather than a lease listing.
+const TITLE = "Ladson SC Warehouse Services for Businesses | C&C";
+// 139 characters. Street, square footage, Class 3, and GO are the
+// Ladson facts already on this page. No new distance is added here.
+const DESCRIPTION = `${ladsonLocation.query} services for businesses in ${ladsonLocation.city}, ${ladsonLocation.state}. ${ladsonLocation.sqft} sq ft at ${ladsonLocation.street}. CBP Class 3 bonded and GO, not space for lease.`;
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -55,6 +58,10 @@ export const metadata: Metadata = {
 const [wando, nct, leatherman, greer] = ladsonLocation.drives;
 
 const FAQ: { q: string; a: string }[] = [
+  {
+    q: "What warehouse services does C&C offer businesses in Ladson, SC?",
+    a: `Warehouse services for businesses in ${ladsonLocation.city}, ${ladsonLocation.state} run from the ${ladsonLocation.sqft} sq ft primary building at ${ladsonLocation.street}, ${ladsonLocation.city}, ${ladsonLocation.state} ${ladsonLocation.postal}. This is an operating warehouse, not space for lease. Services at this address are the ten already listed on the site: ${serviceLinks.map((s) => s.label).join(", ")}. ${business.name} is a CBP Class 3 bonded warehouse — an importer's private bonded warehouse — and a CBP-designated General Order facility. The company has been family-run since ${business.foundedYear}.`,
+  },
   {
     q: "How far is the Ladson SC warehouse from the Port of Charleston?",
     a: `Published drive distances from ${ladsonLocation.street}: ${nct.name} is ${nct.about} on ${nct.road}, ${leatherman.name} is ${leatherman.about} on ${leatherman.road}, and ${wando.name} is ${wando.about} on ${wando.road}. ${greer.name} is ${greer.about} on ${greer.road}. Both facilities sit within 25 miles of all three SC Ports Authority ocean terminals. The ${hanahanLocation.query} is closer to the port terminals — the shortest drayage runs in our network.`,
@@ -164,7 +171,8 @@ export default function LadsonLocationPage() {
               maxWidth: 760,
             }}
           >
-            {ladsonLocation.warehousing} — {ladsonLocation.sqft} sq ft at{" "}
+            Warehouse services for businesses in {ladsonLocation.city},{" "}
+            {ladsonLocation.state} — {ladsonLocation.sqft} sq ft at{" "}
             {ladsonLocation.street}.
           </h2>
           <p
@@ -178,6 +186,51 @@ export default function LadsonLocationPage() {
             }}
           >
             {ladsonOperatingLine}
+          </p>
+          <p
+            style={{
+              fontFamily: fonts.body,
+              fontSize: 18,
+              lineHeight: 1.65,
+              color: colors.steel,
+              marginTop: 14,
+              maxWidth: 760,
+            }}
+          >
+            Importers use this floor for the services already listed on the
+            site, including{" "}
+            <Link href="/services/general-order" style={linkStyle}>
+              General Order storage
+            </Link>
+            ,{" "}
+            <Link href="/services/bonded-storage" style={linkStyle}>
+              bonded storage
+            </Link>
+            ,{" "}
+            <Link href="/services/devanning" style={linkStyle}>
+              devanning
+            </Link>
+            ,{" "}
+            <Link href="/services/cross-dock" style={linkStyle}>
+              cross-dock
+            </Link>
+            ,{" "}
+            <Link href="/services/overweight-reworking" style={linkStyle}>
+              overweight container reworking
+            </Link>
+            ,{" "}
+            <Link href="/services/fba-prep" style={linkStyle}>
+              Amazon FBA prep
+            </Link>
+            , and{" "}
+            <Link href="/services/drayage" style={linkStyle}>
+              drayage
+            </Link>
+            , plus the rest of the ten below. The same floor also runs{" "}
+            <Link href="/services/transloading" style={linkStyle}>
+              transloading
+            </Link>
+            .
           </p>
           <p
             style={{
@@ -328,7 +381,11 @@ export default function LadsonLocationPage() {
             <Link href="/services/general-order" style={linkStyle}>
               General Order
             </Link>{" "}
-            storage at this CBP-designated facility. Amazon-bound freight can
+            storage at this CBP-designated facility.{" "}
+            <Link href="/services/overweight-reworking" style={linkStyle}>
+              Overweight reworking
+            </Link>{" "}
+            is handled at this dock. Amazon-bound freight can
             use{" "}
             <Link href="/services/fba-prep" style={linkStyle}>
               Amazon FBA prep
@@ -541,7 +598,7 @@ export default function LadsonLocationPage() {
               maxWidth: 720,
             }}
           >
-            The same ten services, booked for the Ladson floor.
+            The same ten services, booked at the Ladson, SC warehouse.
           </h2>
           <p
             style={{

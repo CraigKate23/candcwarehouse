@@ -421,7 +421,7 @@ export default function DrayagePage() {
           >
             Short-haul container drayage between Wando Welch, North
             Charleston Terminal, Hugh K. Leatherman, and our{" "}
-            <LadsonLink>{ladsonLocation.query}</LadsonLink> and the{" "}
+            <LadsonLink>Ladson, SC warehouse</LadsonLink> and the{" "}
             <HanahanLink>Hanahan, SC warehouse</HanahanLink>. In-bond capable, heavy-haul
             chassis on call, same crew unloads at the dock — since{" "}
             {business.foundedYear}.

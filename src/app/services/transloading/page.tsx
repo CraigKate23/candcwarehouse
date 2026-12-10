@@ -270,7 +270,7 @@ export default function TransloadingPage() {
             }}
           >
             The primary building is the{" "}
-            <LadsonLink>{ladsonLocation.facilityName}</LadsonLink>,{" "}
+            <LadsonLink>Ladson, SC warehouse</LadsonLink>,{" "}
             {ladsonLocation.sqft} sq ft at {ladsonLocation.street},{" "}
             {ladsonLocation.city}, {ladsonLocation.state}{" "}
             {ladsonLocation.postal}. The{" "}
