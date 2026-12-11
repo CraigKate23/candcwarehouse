@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { JsonLd } from "../components/service-blocks";
+import { facilityPageJsonLd } from "../components/structured-data";
 import {
   business,
   buttonPrimary,
@@ -15,21 +17,33 @@ import {
   terminalsGuidePath,
 } from "../components/styles";
 
+const PATH = "/facility";
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL || "https://www.candcwarehouse.com";
+
+const TITLE = "Warehouse Space Ladson & Hanahan SC | C&C Warehouse";
+const DESCRIPTION =
+  "Two facilities totaling 90,000+ sq ft with 3,000+ racked pallet positions, minutes from the Port of Charleston terminals. US Customs Bonded, General Order approved.";
+
+const pageJsonLd = facilityPageJsonLd(SITE_URL, {
+  name: TITLE,
+  description: DESCRIPTION,
+});
+
 export const metadata: Metadata = {
   title: {
-    absolute: "Warehouse Space Ladson & Hanahan SC | C&C Warehouse",
+    absolute: TITLE,
   },
-  description:
-    "Two facilities totaling 90,000+ sq ft with 3,000+ racked pallet positions, minutes from the Port of Charleston terminals. US Customs Bonded, General Order approved.",
+  description: DESCRIPTION,
   alternates: {
-    canonical: "/facility",
+    canonical: PATH,
   },
   openGraph: {
     type: "website",
     siteName: business.name,
     locale: "en_US",
-    url: "/facility",
-    title: "Warehouse Space Ladson & Hanahan SC | C&C Warehouse",
+    url: PATH,
+    title: TITLE,
     description:
       "Two facilities totaling 90,000+ sq ft near the Port of Charleston. Bonded, GO-approved, 3,000+ racked positions.",
     images: [
@@ -137,6 +151,8 @@ const CAPABILITIES = [
 export default function FacilityPage() {
   return (
     <>
+      <JsonLd id="facility-jsonld" data={pageJsonLd} />
+
       {/* Hero */}
       <section
         style={{

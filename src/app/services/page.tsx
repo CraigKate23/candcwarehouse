@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { HanahanLink } from "../components/HanahanLink";
 import { LadsonLink } from "../components/LadsonLink";
+import { JsonLd } from "../components/service-blocks";
+import { servicesHubJsonLd } from "../components/structured-data";
 import {
   business,
   buttonPrimary,
@@ -300,21 +302,29 @@ const DETAIL_HREF: Record<string, string> = {
   "fba-prep": "/services/fba-prep",
 };
 
+const PATH = "/services";
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL || "https://www.candcwarehouse.com";
+
+const TITLE = "Warehouse Services Charleston SC | Bonded & GO | C&C";
+const DESCRIPTION =
+  "Bonded storage, General Order, devanning, overweight container reworking, drayage, cross-dock, deconsolidation, WMS, and pick & pack — all run out of one Ladson, SC facility minutes from the Port of Charleston.";
+const H1 = "Warehouse Services near the Port of Charleston";
+
 export const metadata: Metadata = {
   title: {
-    absolute: "Warehouse Services Charleston SC | Bonded & GO | C&C",
+    absolute: TITLE,
   },
-  description:
-    "Bonded storage, General Order, devanning, overweight container reworking, drayage, cross-dock, deconsolidation, WMS, and pick & pack — all run out of one Ladson, SC facility minutes from the Port of Charleston.",
+  description: DESCRIPTION,
   alternates: {
-    canonical: "/services",
+    canonical: PATH,
   },
   openGraph: {
     type: "website",
     siteName: business.name,
     locale: "en_US",
-    url: "/services",
-    title: "Warehouse Services Charleston SC | Bonded & GO | C&C",
+    url: PATH,
+    title: TITLE,
     description:
       "Bonded, GO, devanning, overweight reworking, drayage, cross-dock, deconsolidation, WMS, pick & pack — Port of Charleston.",
     images: [
@@ -328,9 +338,17 @@ export const metadata: Metadata = {
   },
 };
 
+const pageJsonLd = servicesHubJsonLd(SITE_URL, {
+  name: TITLE,
+  description: DESCRIPTION,
+  listName: H1,
+});
+
 export default function ServicesPage() {
   return (
     <>
+      <JsonLd id="services-jsonld" data={pageJsonLd} />
+
       {/* Hero */}
       <section
         style={{
@@ -351,7 +369,7 @@ export default function ServicesPage() {
               maxWidth: 880,
             }}
           >
-            Warehouse Services near the Port of Charleston
+            {H1}
           </h1>
           <p
             style={{

@@ -8,7 +8,9 @@ import {
   ladsonLocation,
   ladsonOperatingLine,
   locationsPath,
+  serviceLinks,
   threePlPath,
+  transloadServicePath,
 } from "./styles";
 
 export const areaServed = [
@@ -66,6 +68,59 @@ export function facilityRefs(siteUrl: string) {
 
 function organizationRef(siteUrl: string) {
   return { "@id": `${siteUrl}/#organization` };
+}
+
+function localBusinessRef(siteUrl: string) {
+  return { "@id": `${siteUrl}/#localbusiness` };
+}
+
+function breadcrumbList(
+  id: string,
+  items: { name: string; item: string }[],
+) {
+  return {
+    "@type": "BreadcrumbList" as const,
+    "@id": id,
+    itemListElement: items.map((entry, index) => ({
+      "@type": "ListItem" as const,
+      position: index + 1,
+      name: entry.name,
+      item: entry.item,
+    })),
+  };
+}
+
+function homeCrumb(siteUrl: string, pageUrl: string, name: string) {
+  return [
+    { name: "Home", item: siteUrl },
+    { name, item: pageUrl },
+  ];
+}
+
+// Service pages linked from /services, in that page's order. The ten
+// `serviceLinks` labels are the names already used on the homepage and
+// the service index. Transloading is linked from the cross-dock section,
+// so it follows cross-dock. The Charleston 3PL page is linked from the
+// intro. This does not add a service that page does not link.
+function servicesListedOnHub() {
+  const items: { label: string; href: string }[] = [...serviceLinks];
+  const crossDockIndex = items.findIndex(
+    (service) => service.href === "/services/cross-dock",
+  );
+  const transload = {
+    label: "Container transloading",
+    href: transloadServicePath,
+  };
+  if (crossDockIndex === -1) {
+    items.push(transload);
+  } else {
+    items.splice(crossDockIndex + 1, 0, transload);
+  }
+  items.push({
+    label: "3PL warehouse in Charleston",
+    href: threePlPath,
+  });
+  return items;
 }
 
 // Ladson branch. @id matches the node the root layout has always emitted.
@@ -389,6 +444,121 @@ export function threePlPageJsonLd(
           name: "Importers shipping through the Port of Charleston",
         },
       },
+    ],
+  };
+}
+
+// Hub for the service pages linked from /services. CollectionPage is the
+// WebPage type for a page whose main entity is a list. ItemList entries
+// are those page URLs. This graph does not repeat the Service nodes those
+// pages emit, or the Organization node from the root layout.
+export function servicesHubJsonLd(
+  siteUrl: string,
+  page: { name: string; description: string; listName: string },
+) {
+  const pageUrl = `${siteUrl}/services`;
+  const pageId = `${pageUrl}#webpage`;
+  const breadcrumbId = `${pageUrl}#breadcrumb`;
+  const listId = `${pageUrl}#services`;
+  const items = servicesListedOnHub();
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": ["CollectionPage", "WebPage"] as ["CollectionPage", "WebPage"],
+        "@id": pageId,
+        url: pageUrl,
+        name: page.name,
+        description: page.description,
+        isPartOf: { "@id": `${siteUrl}/#website` },
+        about: localBusinessRef(siteUrl),
+        mainEntity: { "@id": listId },
+        breadcrumb: { "@id": breadcrumbId },
+        primaryImageOfPage: {
+          "@type": "ImageObject",
+          url: `${siteUrl}/images/og-default.jpg`,
+        },
+        inLanguage: "en-US",
+      },
+      breadcrumbList(breadcrumbId, homeCrumb(siteUrl, pageUrl, "Services")),
+      {
+        "@type": "ItemList",
+        "@id": listId,
+        name: page.listName,
+        numberOfItems: items.length,
+        itemListElement: items.map((item, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: item.label,
+          item: `${siteUrl}${item.href}`,
+        })),
+      },
+    ],
+  };
+}
+
+// The facility page describes both buildings. about points at the facility
+// @ids the root layout already emits. This graph does not repeat those nodes.
+export function facilityPageJsonLd(
+  siteUrl: string,
+  page: { name: string; description: string },
+) {
+  const pageUrl = `${siteUrl}/facility`;
+  const pageId = `${pageUrl}#webpage`;
+  const breadcrumbId = `${pageUrl}#breadcrumb`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": pageId,
+        url: pageUrl,
+        name: page.name,
+        description: page.description,
+        isPartOf: { "@id": `${siteUrl}/#website` },
+        about: facilityRefs(siteUrl),
+        breadcrumb: { "@id": breadcrumbId },
+        primaryImageOfPage: {
+          "@type": "ImageObject",
+          url: `${siteUrl}/images/og-default.jpg`,
+        },
+        inLanguage: "en-US",
+      },
+      breadcrumbList(breadcrumbId, homeCrumb(siteUrl, pageUrl, "Facility")),
+    ],
+  };
+}
+
+// About the legal entity. about and mainEntity point at the Organization
+// @id the root layout already emits. This graph does not repeat that node.
+export function aboutPageJsonLd(
+  siteUrl: string,
+  page: { name: string; description: string },
+) {
+  const pageUrl = `${siteUrl}/about`;
+  const pageId = `${pageUrl}#webpage`;
+  const breadcrumbId = `${pageUrl}#breadcrumb`;
+  const organization = organizationRef(siteUrl);
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "AboutPage",
+        "@id": pageId,
+        url: pageUrl,
+        name: page.name,
+        description: page.description,
+        isPartOf: { "@id": `${siteUrl}/#website` },
+        about: organization,
+        mainEntity: organization,
+        breadcrumb: { "@id": breadcrumbId },
+        primaryImageOfPage: {
+          "@type": "ImageObject",
+          url: `${siteUrl}/images/og-default.jpg`,
+        },
+        inLanguage: "en-US",
+      },
+      breadcrumbList(breadcrumbId, homeCrumb(siteUrl, pageUrl, "About")),
     ],
   };
 }
