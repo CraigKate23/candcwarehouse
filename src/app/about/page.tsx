@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { JsonLd } from "../components/service-blocks";
+import { aboutPageJsonLd } from "../components/structured-data";
 import {
   business,
   buttonPrimary,
@@ -101,18 +103,30 @@ const TIMELINE: Milestone[] = [
 ];
 
 
+const PATH = "/about";
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL || "https://www.candcwarehouse.com";
+
+const TITLE = `About Us | Family-Run Bonded Warehouse since ${business.foundedYear}`;
+const DESCRIPTION = `Family-run US Customs Bonded and General Order warehouse in Ladson, SC, serving Port of Charleston importers since ${business.foundedYear}.`;
+
+const pageJsonLd = aboutPageJsonLd(SITE_URL, {
+  name: TITLE,
+  description: DESCRIPTION,
+});
+
 export const metadata: Metadata = {
-  title: `About Us | Family-Run Bonded Warehouse since ${business.foundedYear}`,
-  description: `Family-run US Customs Bonded and General Order warehouse in Ladson, SC, serving Port of Charleston importers since ${business.foundedYear}.`,
+  title: TITLE,
+  description: DESCRIPTION,
   alternates: {
-    canonical: "/about",
+    canonical: PATH,
   },
   openGraph: {
     type: "website",
     siteName: business.name,
     locale: "en_US",
-    url: "/about",
-    title: `About Us | Family-Run Bonded Warehouse since ${business.foundedYear} · ${business.name}`,
+    url: PATH,
+    title: `${TITLE} · ${business.name}`,
     description: `Family-run US Customs Bonded and General Order warehouse in Ladson, SC, since ${business.foundedYear}.`,
     images: [
       {
@@ -128,6 +142,8 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
+      <JsonLd id="about-jsonld" data={pageJsonLd} />
+
       {/* Intro / hero */}
       <section
         style={{
