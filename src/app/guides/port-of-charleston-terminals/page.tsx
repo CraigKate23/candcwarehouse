@@ -17,6 +17,7 @@ import {
   serviceLinks,
   terminalsGuidePath,
   transloadGuidePath,
+  transloadServicePath,
 } from "../../components/styles";
 
 // Distances, routes, and "about N miles" lines come from
@@ -550,7 +551,11 @@ export default function PortOfCharlestonTerminalsPage() {
               General Order cargo
             </Link>{" "}
             guide. Container transloading — the port-direct devan and
-            cross-dock — is the{" "}
+            cross-dock — runs at the{" "}
+            <Link href={transloadServicePath} style={linkStyle}>
+              transloading warehouse near the Port of Charleston, SC
+            </Link>
+            . The walkthrough is the{" "}
             <Link href={transloadGuidePath} style={linkStyle}>
               transloading Charleston
             </Link>{" "}
@@ -606,6 +611,12 @@ export default function PortOfCharlestonTerminalsPage() {
               <TextLink
                 href={goGuidePath}
                 label="General Order cargo"
+              />
+            </li>
+            <li>
+              <TextLink
+                href={transloadServicePath}
+                label="Transloading warehouse near the Port of Charleston, SC"
               />
             </li>
             <li>

@@ -344,11 +344,11 @@ export default function HanahanLocationPage() {
               Drayage
             </Link>{" "}
             from {leatherman.name}, {nct.name}, and {wando.name} is the inbound
-            leg for{" "}
+            leg for the{" "}
             <Link href="/services/transloading" style={linkStyle}>
-              transloading
+              transloading warehouse near the Port of Charleston
             </Link>{" "}
-            and{" "}
+            and for{" "}
             <Link href="/services/cross-dock" style={linkStyle}>
               cross-dock
             </Link>

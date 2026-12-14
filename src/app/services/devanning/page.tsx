@@ -825,7 +825,7 @@ export default function DevanningPage() {
                   to your outbound carrier, or palletized per your SOP —
                   sorted by SKU as it comes off so no double-handling later.
                   When the freight moves straight to outbound staging with
-                  no put-away, that handoff is{" "}
+                  no put-away, that handoff is the{" "}
                   <Link
                     href="/services/transloading"
                     style={{
@@ -833,7 +833,7 @@ export default function DevanningPage() {
                       textDecoration: "underline",
                     }}
                   >
-                    transloading
+                    transloading warehouse near the Port of Charleston
                   </Link>
                   . The plain-language page for that handoff is the{" "}
                   <Link

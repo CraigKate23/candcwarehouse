@@ -144,7 +144,20 @@ const CAPABILITIES = [
   },
   {
     label: "Port-proximate",
-    body: "Both facilities sit within 25 miles of all three SC Ports Authority ocean terminals.",
+    body: (
+      <>
+        Both facilities sit within 25 miles of all three SC Ports Authority
+        ocean terminals. Container transloading — off the chassis, devanned
+        on the dock, straight to outbound staging — is the{" "}
+        <Link
+          href="/services/transloading"
+          style={{ color: colors.accent, textDecoration: "underline" }}
+        >
+          transloading warehouse near the Port of Charleston, SC
+        </Link>
+        .
+      </>
+    ),
   },
 ];
 

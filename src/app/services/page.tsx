@@ -161,12 +161,12 @@ const SERVICES: Service[] = [
     intro: (
       <>
         Receive freight on one dock, sort it, and tender it back out the
-        other side without warehousing it in between. Container{" "}
+        other side without warehousing it in between. The{" "}
         <Link
           href="/services/transloading"
           style={{ color: colors.accent, textDecoration: "underline" }}
         >
-          transloading
+          transloading warehouse near the Port of Charleston
         </Link>{" "}
         is the port-direct version: container off the chassis, devanned on
         the dock, freight straight to outbound staging, no put-away. Right
