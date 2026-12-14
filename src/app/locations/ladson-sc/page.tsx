@@ -228,7 +228,7 @@ export default function LadsonLocationPage() {
             </Link>
             , plus the rest of the ten below. The same floor also runs{" "}
             <Link href="/services/transloading" style={linkStyle}>
-              transloading
+              transloading near the Port of Charleston, SC
             </Link>
             .
           </p>
@@ -356,11 +356,11 @@ export default function LadsonLocationPage() {
               Drayage
             </Link>{" "}
             from {nct.name}, {leatherman.name}, and {wando.name} is the inbound
-            leg for{" "}
+            leg for the{" "}
             <Link href="/services/transloading" style={linkStyle}>
-              transloading
+              transloading warehouse near the Port of Charleston
             </Link>{" "}
-            and{" "}
+            and for{" "}
             <Link href="/services/cross-dock" style={linkStyle}>
               cross-dock
             </Link>

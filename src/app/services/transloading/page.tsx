@@ -36,13 +36,14 @@ import {
 // No rate, fee, turn time, capacity, certification, or customer is added.
 
 const PATH = transloadServicePath;
-// 56 characters. The query terms lead, then Port of Charleston, then the
-// "| C&C" suffix used on the other service pages. `absolute` keeps the
-// layout template from appending the full business name.
-const TITLE = "Transloading Warehouse near Port of Charleston, SC | C&C";
-// 142 characters.
+// 60 characters. The phrase leads, then the "| C&C" suffix used on the
+// other service pages. `absolute` keeps the layout template from
+// appending the full business name.
+const TITLE = "Transloading Warehouse near the Port of Charleston, SC | C&C";
+// 134 characters. Ladson and Hanahan are the two buildings already
+// named on the location pages.
 const DESCRIPTION =
-  "Container transloading warehouse near the Port of Charleston, SC. Off the chassis at Ladson or Hanahan, devanned on the dock, staged outbound.";
+  "Transloading warehouse near the Port of Charleston, SC, in Ladson and Hanahan. Off the chassis, devanned on the dock, staged outbound.";
 
 const linkStyle = {
   color: colors.accent,
@@ -65,7 +66,7 @@ export const metadata: Metadata = {
         url: "/images/og-default.jpg",
         width: 1200,
         height: 630,
-        alt: "C&C Warehouse — container transloading warehouse near the Port of Charleston, SC",
+        alt: "C&C Warehouse — transloading warehouse near the Port of Charleston, SC, in Ladson and Hanahan",
       },
     ],
   },
@@ -95,7 +96,7 @@ function oceanSentence(drives: readonly PublishedDrive[]) {
 }
 
 const WHAT_ANSWER =
-  "Container transloading near the Port of Charleston is the port-direct devan and cross-dock. The ocean container comes off the chassis at the warehouse dock, the freight is unloaded there, and it goes straight to outbound staging. There is no put-away, no rack pull, and no second touch. It pairs with drayage and the devan done by the same crew. The cargo touches the floor, and it does not dwell.";
+  "A transloading warehouse near the Port of Charleston, SC is the port-direct devan and cross-dock. The ocean container comes off the chassis at the warehouse dock, the freight is unloaded there, and it goes straight to outbound staging. There is no put-away, no rack pull, and no second touch. It pairs with drayage and the devan done by the same crew. The cargo touches the floor, and it does not dwell.";
 
 const WHERE_ANSWER = `Transloading runs at both buildings. The primary floor is the ${ladsonLocation.facilityName}, ${ladsonLocation.sqft} sq ft at ${ladsonLocation.street}, ${ladsonLocation.city}, ${ladsonLocation.state} ${ladsonLocation.postal}. The ${hanahanLocation.facilityName}, ${hanahanLocation.sqft} sq ft at ${hanahanLocation.street}, ${hanahanLocation.city}, ${hanahanLocation.state} ${hanahanLocation.postal}, sits closer to the port terminals and has the shortest drayage runs in the network. Freight can move between the buildings. The WMS, the crew, and the phone number stay the same.`;
 
@@ -116,7 +117,16 @@ const BOND_ANSWER = `Yes, when the inbound is in bond and the outbound is also a
 const TURN_ANSWER =
   "Same-day when the inbound and outbound windows align. If the outbound carrier does not pull until the following day, the freight is staged on the floor, not in the rack, and tendered at the booked appointment. Peak throughput across both locations is 30 containers/day. Devanning, reworking, and cross-dock are scaled by product mix.";
 
-const QUOTE_ANSWER = `This page does not publish a rate. A quote starts from the routing guide, the inbound shape, and the outbound destinations. If a retailer has a compliance manual, share it before the first load. Call ${business.phoneDisplay}, email ${business.email}, or use the quote form. Hours published on the site are ${businessHours.display}.`;
+const QUOTE_ANSWER = `This page does not publish a rate. A quote starts from the routing guide, the inbound shape, and the outbound destinations. If a retailer has a compliance manual, share it before the first load. The drayage page asks for the booking, the vessel ETA, and the destination. The devanning page asks for the bill of lading and the ETA. If one container has to leave as separate shipments, the deconsolidation page asks for a master bill of lading, a manifest that shows which cartons or pallets belong to which destination, and any routing rules — by store, by DC, or by customer. Call ${business.phoneDisplay}, email ${business.email}, or use the quote form. Hours published on the site are ${businessHours.display}.`;
+
+const EMPTY_ANSWER =
+  "After the container is unloaded — whether that is a same-day devan, a bonded receipt, or freight staged for a later pull — the empty is returned and the chassis is split back to the originating terminal.";
+
+const RACK_ANSWER =
+  "Transload freight is staged to move. If the outbound carrier does not pull until the following day, the freight is staged on the floor, not in the rack, and tendered at the booked appointment. Combined racked pallet positions across both facilities are 3,000+, plus floor-load capacity for oversized cargo. That rack is for freight that is put away. Transloading does not use it.";
+
+const PIECE_ANSWER =
+  "Devanning, sometimes called stripping or destuffing, is the hand-unload of an ocean container at the warehouse rather than at the port terminal, with a piece-count audit against the bill of lading. The seal number is recorded against the bill of lading before the seal is broken. When the freight moves straight to outbound staging, with no put-away, that handoff is the transload.";
 
 const FAQ: { q: string; a: string }[] = [
   {
@@ -128,11 +138,11 @@ const FAQ: { q: string; a: string }[] = [
     a: CLOSER_ANSWER,
   },
   {
-    q: "What is container transloading near the Port of Charleston?",
+    q: "What is a transloading warehouse near the Port of Charleston, SC?",
     a: WHAT_ANSWER,
   },
   {
-    q: "Where do you transload containers in Charleston, SC?",
+    q: "Where is the transloading warehouse near the Port of Charleston, SC?",
     a: WHERE_ANSWER,
   },
   {
@@ -142,6 +152,18 @@ const FAQ: { q: string; a: string }[] = [
   {
     q: "How does transloading pair with drayage?",
     a: CREW_ANSWER,
+  },
+  {
+    q: "What happens to the empty container after a transload?",
+    a: EMPTY_ANSWER,
+  },
+  {
+    q: "Is a transload unload piece-counted against the bill of lading?",
+    a: PIECE_ANSWER,
+  },
+  {
+    q: "Does transload freight go into rack storage?",
+    a: RACK_ANSWER,
   },
   {
     q: "How is transloading different from cross-dock, devanning, and deconsolidation?",
@@ -166,7 +188,7 @@ const serviceJsonLd = {
   "@type": "Service",
   "@id": `https://www.candcwarehouse.com${PATH}#service`,
   serviceType: "Container Transloading",
-  name: "Container Transloading Warehouse near the Port of Charleston, SC",
+  name: "Transloading Warehouse near the Port of Charleston, SC",
   alternateName: [
     "Charleston transload",
     "Container transloading in Charleston",
@@ -194,20 +216,19 @@ export default function TransloadingPage() {
 
       <ServiceHero
         crumb="Transloading"
-        eyebrowText="Container transloading"
-        title="Container Transloading Warehouse near the Port of Charleston, SC"
+        eyebrowText="Ladson and Hanahan, SC"
+        title="Transloading Warehouse near the Port of Charleston, SC"
         slogan="Off the chassis, devanned on the dock, straight to outbound staging."
         lede={
           <>
-            Container transloading at the warehouses near the Port of
-            Charleston, SC is the port-direct devan and cross-dock. The
-            container comes off the
-            chassis, is unloaded on the dock, and the freight moves to
-            outbound staging — no put-away, no rack pull, no second touch.
-            It runs from the{" "}
+            The transloading warehouse near the Port of Charleston, SC is
+            the{" "}
             <LadsonLink>{ladsonLocation.query}</LadsonLink> and the{" "}
-            <HanahanLink>{hanahanLocation.query}</HanahanLink>, and it pairs
-            with{" "}
+            <HanahanLink>{hanahanLocation.query}</HanahanLink>. Container
+            transloading is the port-direct devan and cross-dock. The
+            container comes off the chassis, is unloaded on the dock, and
+            the freight moves to outbound staging — no put-away, no rack
+            pull, no second touch. It pairs with{" "}
             <Link href="/services/drayage" style={linkStyle}>
               drayage
             </Link>{" "}
@@ -257,7 +278,7 @@ export default function TransloadingPage() {
               maxWidth: 760,
             }}
           >
-            Distance to Port of Charleston terminals.
+            Miles from Ladson and Hanahan to the Port of Charleston.
           </h2>
           <p
             style={{
@@ -285,8 +306,12 @@ export default function TransloadingPage() {
             </Link>{" "}
             is from Wando Welch, North Charleston Terminal, and Hugh K.
             Leatherman. The miles below are the published distances from
-            each warehouse to those terminals, already on the location pages
-            and the{" "}
+            each warehouse to those terminals, already on the location pages,
+            the{" "}
+            <Link href="/facility" style={linkStyle}>
+              facility
+            </Link>{" "}
+            page, and the{" "}
             <Link href={terminalsGuidePath} style={linkStyle}>
               Port of Charleston terminals
             </Link>{" "}
@@ -323,11 +348,11 @@ export default function TransloadingPage() {
           >
             Both facilities sit within 25 miles of all three SC Ports
             Authority ocean terminals. A longer walkthrough of the handoff
-            is the{" "}
+            is{" "}
             <Link href={transloadGuidePath} style={linkStyle}>
-              transloading Charleston
-            </Link>{" "}
-            guide.
+              what transloading is at the Port of Charleston
+            </Link>
+            .
           </p>
         </div>
       </section>
@@ -430,11 +455,36 @@ export default function TransloadingPage() {
           },
           {
             label: "Same-day when it lines up",
-            body: "When the inbound and outbound windows align, the freight is in and out the same day. Peak throughput across both locations is 30 containers/day. Devanning, reworking, and cross-dock are scaled by product mix.",
+            body: (
+              <>
+                When the inbound and outbound windows align, the freight is
+                in and out the same day. Peak throughput across both
+                locations is 30 containers/day. Devanning,{" "}
+                <Link href="/services/overweight-reworking" style={linkStyle}>
+                  reworking
+                </Link>
+                , and cross-dock are scaled by product mix.
+              </>
+            ),
           },
           {
             label: "In bond when both legs are",
-            body: "An in-bond inbound headed to another bonded facility, or for re-export, can cross the dock without breaking the bond. The buildings are a CBP Class 3 bonded warehouse — an importer's private bonded warehouse — and a CBP-designated General Order facility.",
+            body: (
+              <>
+                An in-bond inbound headed to another bonded facility, or for
+                re-export, can cross the dock without breaking the bond. The
+                buildings are a CBP Class 3{" "}
+                <Link href="/services/bonded-storage" style={linkStyle}>
+                  bonded warehouse
+                </Link>{" "}
+                — an importer&apos;s private bonded warehouse — and a
+                CBP-designated{" "}
+                <Link href="/services/general-order" style={linkStyle}>
+                  General Order
+                </Link>{" "}
+                facility.
+              </>
+            ),
           },
           {
             label: "Sort on the way across",
@@ -448,7 +498,7 @@ export default function TransloadingPage() {
       />
 
       <FaqList
-        title="Questions about the transloading warehouse in Charleston, SC."
+        title="Questions about the transloading warehouse near the Port of Charleston, SC."
         items={FAQ}
       />
 

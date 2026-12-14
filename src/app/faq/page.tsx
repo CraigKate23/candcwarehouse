@@ -14,6 +14,7 @@ import {
   ladsonLocation,
   terminalsGuidePath,
   transloadGuidePath,
+  transloadServicePath,
 } from "../components/styles";
 import { JsonLd, faqJsonLd } from "../components/service-blocks";
 
@@ -101,6 +102,8 @@ const breadcrumb = {
 const GO_QUESTION =
   "What is General Order, and how is it different from bonded storage?";
 
+const SERVICES_QUESTION = "Which services do you actually perform?";
+
 const LINKS: { href: string; label: string }[] = [
   { href: "/services/bonded-storage", label: "Bonded storage" },
   { href: "/services/general-order", label: "General Order" },
@@ -108,6 +111,10 @@ const LINKS: { href: string; label: string }[] = [
   { href: "/services/overweight-reworking", label: "Overweight reworking" },
   { href: "/services/drayage", label: "Drayage" },
   { href: "/services/cross-dock", label: "Cross-dock" },
+  {
+    href: transloadServicePath,
+    label: "Transloading warehouse near the Port of Charleston, SC",
+  },
   { href: "/services/deconsolidation", label: "Container deconsolidation Charleston" },
   { href: "/services/wms", label: "WMS inventory" },
   { href: "/services/pick-pack", label: "Pick and pack" },
@@ -248,6 +255,22 @@ export default function FaqPage() {
                         }}
                       >
                         General Order cargo guide
+                      </Link>
+                      .
+                    </>
+                  ) : null}
+                  {f.q === SERVICES_QUESTION ? (
+                    <>
+                      {" "}
+                      The port-direct version of cross-dock is the{" "}
+                      <Link
+                        href={transloadServicePath}
+                        style={{
+                          color: colors.accent,
+                          textDecoration: "underline",
+                        }}
+                      >
+                        transloading warehouse near the Port of Charleston, SC
                       </Link>
                       .
                     </>

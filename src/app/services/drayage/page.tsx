@@ -438,12 +438,12 @@ export default function DrayagePage() {
           >
             When that container is devanned on the dock and the freight
             moves straight to outbound staging, with no put-away, that
-            handoff is{" "}
+            handoff is the{" "}
             <Link
               href="/services/transloading"
               style={{ color: colors.accent, textDecoration: "underline" }}
             >
-              container transloading
+              transloading warehouse near the Port of Charleston
             </Link>
             . The walkthrough is the{" "}
             <Link

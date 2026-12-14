@@ -328,9 +328,9 @@ export default function ThreePlCharlestonPage() {
             page. The link on each card is that service&rsquo;s own page.
             The port-direct version of cross-dock — container off the
             chassis, devanned on the dock, freight straight to outbound
-            staging — is{" "}
+            staging — is the{" "}
             <Link href="/services/transloading" style={linkStyle}>
-              container transloading near the Port of Charleston
+              transloading warehouse near the Port of Charleston, SC
             </Link>
             . What to look for before booking — terminal proximity, bonded
             capability, the floor work, and WMS visibility — is the{" "}

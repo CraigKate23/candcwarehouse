@@ -223,9 +223,9 @@ export default function DeconsolidationPage() {
               cross-dock in Charleston
             </Link>
             . The port-direct version of that handoff, off the chassis and
-            straight to outbound staging, is{" "}
+            straight to outbound staging, is the{" "}
             <Link href="/services/transloading" style={linkStyle}>
-              container transloading
+              transloading warehouse near the Port of Charleston
             </Link>
             . A longer walkthrough is the{" "}
             <Link href={deconsolidationGuidePath} style={linkStyle}>

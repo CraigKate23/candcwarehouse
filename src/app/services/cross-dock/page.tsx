@@ -716,12 +716,12 @@ export default function CrossDockPage() {
               maxWidth: 760,
             }}
           >
-            The service page for that handoff is{" "}
+            The service page for that handoff is the{" "}
             <Link
               href="/services/transloading"
               style={{ color: colors.accent, textDecoration: "underline" }}
             >
-              container transloading
+              transloading warehouse near the Port of Charleston, SC
             </Link>
             . A plain-language walkthrough — how it differs from cross-dock,
             devanning, and deconsolidation, and how the container moves from
