@@ -15,6 +15,7 @@ import {
   hanahanLocation,
   ladsonLocation,
   terminalsGuidePath,
+  threePlPath,
 } from "../components/styles";
 
 const PATH = "/facility";
@@ -292,7 +293,14 @@ export default function FacilityPage() {
             }}
           >
             Inventory moves between both buildings as needed. Same WMS, same
-            crew, same phone number.
+            crew, same phone number. Together they are the{" "}
+            <Link
+              href={threePlPath}
+              style={{ color: colors.accent, textDecoration: "underline" }}
+            >
+              third-party logistics warehouse in Charleston, SC
+            </Link>
+            .
           </p>
 
           <div

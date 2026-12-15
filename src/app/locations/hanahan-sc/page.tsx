@@ -381,7 +381,7 @@ export default function HanahanLocationPage() {
             , already listed for this address. The same services, run as one
             operation, are the{" "}
             <Link href={threePlPath} style={linkStyle}>
-              3PL warehouse in Charleston
+              third-party logistics warehouse in Charleston, SC
             </Link>
             . Miles for both buildings are on the{" "}
             <Link href={terminalsGuidePath} style={linkStyle}>
@@ -609,7 +609,7 @@ export default function HanahanLocationPage() {
             as 3,000+ across both buildings, not as a Hanahan-only count. That
             operation is the{" "}
             <Link href={threePlPath} style={linkStyle}>
-              3PL warehouse in Charleston
+              third-party logistics warehouse in Charleston, SC
             </Link>
             . The primary building is the{" "}
             <Link href={ladsonLocation.path} style={linkStyle}>

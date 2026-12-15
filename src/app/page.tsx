@@ -451,7 +451,7 @@ export default function Home() {
               href={threePlPath}
               style={{ color: colors.accent, textDecoration: "underline" }}
             >
-              3PL warehouse in Charleston
+              third-party logistics warehouse in Charleston, SC
             </Link>
             .
           </p>

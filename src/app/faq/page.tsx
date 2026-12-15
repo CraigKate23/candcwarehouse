@@ -13,6 +13,7 @@ import {
   hanahanLocation,
   ladsonLocation,
   terminalsGuidePath,
+  threePlPath,
   transloadGuidePath,
   transloadServicePath,
 } from "../components/styles";
@@ -120,6 +121,10 @@ const LINKS: { href: string; label: string }[] = [
   { href: "/services/pick-pack", label: "Pick and pack" },
   { href: "/services/fba-prep", label: "FBA prep" },
   { href: "/facility", label: "Facility" },
+  {
+    href: threePlPath,
+    label: "Third-party logistics warehouse in Charleston, SC",
+  },
   { href: terminalsGuidePath, label: "Port of Charleston terminals" },
   { href: fbaGuidePath, label: "Port of Charleston to Amazon FBA" },
   { href: goGuidePath, label: "General Order cargo, Port of Charleston" },
@@ -202,7 +207,15 @@ export default function FaqPage() {
             >
               Port of Charleston terminals
             </Link>{" "}
-            guide.
+            guide. The ten services, run as one operation near those
+            terminals, are the{" "}
+            <Link
+              href={threePlPath}
+              style={{ color: colors.accent, textDecoration: "underline" }}
+            >
+              third-party logistics warehouse in Charleston, SC
+            </Link>
+            .
           </p>
         </div>
       </section>
