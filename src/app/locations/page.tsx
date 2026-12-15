@@ -172,9 +172,10 @@ export default function LocationsPage() {
             <Link href="/services" style={linkStyle}>
               services page
             </Link>
-            . Third-party logistics at both buildings is the{" "}
+            . The ten services at both buildings, from the terminals through
+            to the order, are the{" "}
             <Link href={threePlPath} style={linkStyle}>
-              3PL warehouse in Charleston, SC
+              third-party logistics warehouse in Charleston, SC
             </Link>
             . To ask about a load, use the{" "}
             <Link href="/quote" style={linkStyle}>

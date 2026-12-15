@@ -16,6 +16,7 @@ import {
   ladsonLocation,
   serviceLinks,
   terminalsGuidePath,
+  threePlPath,
   transloadGuidePath,
   transloadServicePath,
 } from "../../components/styles";
@@ -540,8 +541,12 @@ export default function PortOfCharlestonTerminalsPage() {
             <Link href="/services/deconsolidation" style={linkStyle}>
               Port of Charleston deconsolidation
             </Link>{" "}
-            are the related services on the services list. The
-            two addresses have their own pages. Importers sending that
+            are the related services on the services list. Run from both
+            buildings, they are the{" "}
+            <Link href={threePlPath} style={linkStyle}>
+              third-party logistics warehouse in Charleston, SC
+            </Link>
+            . The two addresses have their own pages. Importers sending that
             freight on to Amazon FBA can follow the{" "}
             <Link href={fbaGuidePath} style={linkStyle}>
               Port of Charleston to Amazon FBA
@@ -600,6 +605,12 @@ export default function PortOfCharlestonTerminalsPage() {
             </li>
             <li>
               <TextLink href="/facility" label="Facility" />
+            </li>
+            <li>
+              <TextLink
+                href={threePlPath}
+                label="Third-party logistics warehouse in Charleston, SC"
+              />
             </li>
             <li>
               <TextLink

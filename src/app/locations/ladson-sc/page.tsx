@@ -390,10 +390,10 @@ export default function LadsonLocationPage() {
             <Link href="/services/fba-prep" style={linkStyle}>
               Amazon FBA prep
             </Link>
-            , already listed for this address. The same services, run as one
+            , already listed for this address            . The same services, run as one
             operation, are the{" "}
             <Link href={threePlPath} style={linkStyle}>
-              3PL warehouse in Charleston
+              third-party logistics warehouse in Charleston, SC
             </Link>
             . Miles for both buildings are on the{" "}
             <Link href={terminalsGuidePath} style={linkStyle}>
@@ -624,7 +624,7 @@ export default function LadsonLocationPage() {
             for that combined figure. The same services, run as one operation,
             are the{" "}
             <Link href={threePlPath} style={linkStyle}>
-              3PL warehouse in Charleston
+              third-party logistics warehouse in Charleston, SC
             </Link>
             . Fees are not listed here. Ask on the{" "}
             <Link href="/quote" style={linkStyle}>

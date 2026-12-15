@@ -416,14 +416,15 @@ export default function ServicesPage() {
               maxWidth: 760,
             }}
           >
-            Looking for a full 3PL in Charleston? The{" "}
+            Looking for third-party logistics in Charleston? The{" "}
             <Link
               href={threePlPath}
               style={{ color: colors.accent, textDecoration: "underline" }}
             >
-              3PL warehouse in Charleston
+              3PL warehouse in Charleston, SC
             </Link>{" "}
-            page lists the same ten services in one place.
+            lists the same ten services, from the port terminals through to
+            the order.
           </p>
 
           <div

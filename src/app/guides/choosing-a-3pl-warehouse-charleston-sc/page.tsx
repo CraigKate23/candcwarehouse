@@ -319,9 +319,9 @@ export default function ChoosingA3plWarehouseCharlestonPage() {
             General Order facility. A checklist for choosing a third-party
             logistics warehouse near the Port of Charleston: the miles to the
             terminals, a CBP Class 3 bond, and the floor work after the
-            container lands. The warehouse page is{" "}
+            container lands. The warehouse page is the{" "}
             <Link href={threePlPath} style={linkStyle}>
-              3PL warehouse in Charleston, SC
+              third-party logistics warehouse in Charleston, SC
             </Link>
             . This page does not publish a rate. Use the{" "}
             <Link href="/quote" style={linkStyle}>
@@ -662,9 +662,9 @@ export default function ChoosingA3plWarehouseCharlestonPage() {
           <div style={eyebrow}>Related pages</div>
           <h2 style={h2Style}>The pages this walkthrough is drawn from.</h2>
           <p style={ledeStyle}>
-            The warehouse page is{" "}
+            The warehouse page is the{" "}
             <Link href={threePlPath} style={linkStyle}>
-              3PL warehouse in Charleston, SC
+              third-party logistics warehouse in Charleston, SC
             </Link>
             . The ten services are on the{" "}
             <Link href="/services" style={linkStyle}>
