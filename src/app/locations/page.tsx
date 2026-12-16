@@ -177,7 +177,11 @@ export default function LocationsPage() {
             <Link href={threePlPath} style={linkStyle}>
               third-party logistics warehouse in Charleston, SC
             </Link>
-            . To ask about a load, use the{" "}
+            . Freight that should not dwell can move through{" "}
+            <Link href="/services/cross-dock" style={linkStyle}>
+              cross docking in Charleston, SC
+            </Link>{" "}
+            at either building. To ask about a load, use the{" "}
             <Link href="/quote" style={linkStyle}>
               quote form
             </Link>

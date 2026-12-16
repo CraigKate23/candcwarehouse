@@ -439,8 +439,12 @@ export default function TransloadingPortOfCharlestonPage() {
           </h2>
           <p style={ledeStyle}>
             These words sit next to each other on the site, and they are not
-            interchangeable. Cross-docking, on the cross-dock page, is freight
-            in on one dock, sorted, and immediately tendered back out on
+            interchangeable.{" "}
+            <Link href="/services/cross-dock" style={linkStyle}>
+              Cross docking in Charleston, SC
+            </Link>{" "}
+            is freight in on one dock, sorted, and immediately tendered back
+            out on
             another dock — without being put away into rack storage in
             between. It is the right shape when transit time matters more
             than storage cost. Transloading is that shape when the inbound is

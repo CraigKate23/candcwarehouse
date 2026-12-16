@@ -696,7 +696,7 @@ export default function DrayagePage() {
                     href="/services/cross-dock"
                     style={{ color: colors.accent, textDecoration: "underline" }}
                   >
-                    cross-dock in Charleston
+                    cross docking in Charleston, SC
                   </Link>
                   . A consolidated container that has to become several
                   outbound shipments is{" "}

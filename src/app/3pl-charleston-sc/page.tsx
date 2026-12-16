@@ -434,7 +434,7 @@ export default function ThreePlCharlestonPage() {
             </Link>{" "}
             is the port-direct version of{" "}
             <Link href="/services/cross-dock" style={linkStyle}>
-              cross-dock
+              cross docking in Charleston, SC
             </Link>
             : the container comes off the chassis, is devanned on the dock,
             and the freight moves straight to outbound staging — no put-away,

@@ -212,7 +212,7 @@ export default function LadsonLocationPage() {
             </Link>
             ,{" "}
             <Link href="/services/cross-dock" style={linkStyle}>
-              cross-dock
+              cross docking in Charleston, SC
             </Link>
             ,{" "}
             <Link href="/services/overweight-reworking" style={linkStyle}>
@@ -362,7 +362,7 @@ export default function LadsonLocationPage() {
             </Link>{" "}
             and for{" "}
             <Link href="/services/cross-dock" style={linkStyle}>
-              cross-dock
+              cross docking in Charleston, SC
             </Link>
             .{" "}
             <Link href="/services/devanning" style={linkStyle}>
@@ -732,7 +732,7 @@ export default function LadsonLocationPage() {
             </Link>
             . Freight that should not dwell can move through{" "}
             <Link href="/services/cross-dock" style={linkStyle}>
-              cross-dock in Charleston
+              cross docking in Charleston, SC
             </Link>{" "}
             on this floor. When one inbound ocean container has to become
             several outbound shipments, that split is{" "}

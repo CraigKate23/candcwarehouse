@@ -239,7 +239,7 @@ export default function TransloadingPage() {
             done by the same crew. Freight that comes in one side and goes
             out the other is{" "}
             <Link href="/services/cross-dock" style={linkStyle}>
-              cross-dock in Charleston
+              cross docking in Charleston, SC
             </Link>
             . {business.name} has been family-run since {business.foundedYear}.
             The same buildings are the{" "}
@@ -397,7 +397,7 @@ export default function TransloadingPage() {
                 Freight in one side and out the other, often the same day,
                 with little or no dwell. That work is{" "}
                 <Link href="/services/cross-dock" style={linkStyle}>
-                  cross-dock in Charleston
+                  cross docking in Charleston, SC
                 </Link>
                 . Transloading is the same handoff when the inbound is a
                 container taken off the chassis.
