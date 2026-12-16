@@ -216,7 +216,7 @@ export default function HanahanLocationPage() {
             </Link>
             , and{" "}
             <Link href="/services/cross-dock" style={linkStyle}>
-              cross-dock
+              cross docking in Charleston, SC
             </Link>
             , plus the rest of the ten below.
           </p>
@@ -350,7 +350,7 @@ export default function HanahanLocationPage() {
             </Link>{" "}
             and for{" "}
             <Link href="/services/cross-dock" style={linkStyle}>
-              cross-dock
+              cross docking in Charleston, SC
             </Link>
             .{" "}
             <Link href="/services/devanning" style={linkStyle}>
@@ -719,7 +719,7 @@ export default function HanahanLocationPage() {
             </Link>
             . Freight that should leave the same day can move through{" "}
             <Link href="/services/cross-dock" style={linkStyle}>
-              cross-dock in Charleston
+              cross docking in Charleston, SC
             </Link>{" "}
             at this building. A consolidated container split into separate
             outbound shipments is{" "}

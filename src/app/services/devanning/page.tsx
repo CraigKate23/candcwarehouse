@@ -820,7 +820,7 @@ export default function DevanningPage() {
                       textDecoration: "underline",
                     }}
                   >
-                    cross-dock in Charleston
+                    cross docking in Charleston, SC
                   </Link>{" "}
                   to your outbound carrier, or palletized per your SOP —
                   sorted by SKU as it comes off so no double-handling later.
