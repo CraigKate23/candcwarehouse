@@ -9,6 +9,7 @@ import {
   colors,
   container,
   deconsolidationGuidePath,
+  devanningGuidePath,
   eyebrow,
   fonts,
   hanahanLocation,
@@ -90,6 +91,7 @@ const hanahanMiles = buildingMiles(hanahanLocation.drives);
 const RELATED: { href: string; label: string }[] = [
   { href: "/services/deconsolidation", label: "Container deconsolidation in Charleston, SC" },
   { href: "/services/devanning", label: "Container devanning in Charleston" },
+  { href: devanningGuidePath, label: "Container devanning at the Port of Charleston" },
   { href: "/services/cross-dock", label: "Cross-dock" },
   { href: "/services/transloading", label: "Container transloading" },
   { href: "/services/bonded-storage", label: "Bonded storage" },
@@ -444,7 +446,11 @@ export default function ContainerDeconsolidationGuidePage() {
             staged to rack, cross-docked to an outbound carrier, or
             palletized per the SOP. Deconsolidation is the path that
             leaves as separate house bills of lading and LTL or truckload
-            pickups.
+            pickups. The plain-language page for that unload is the{" "}
+            <Link href={devanningGuidePath} style={linkStyle}>
+              container devanning Charleston
+            </Link>{" "}
+            guide.
           </p>
           <p style={ledeStyle}>
             <Link href="/services/cross-dock" style={linkStyle}>
