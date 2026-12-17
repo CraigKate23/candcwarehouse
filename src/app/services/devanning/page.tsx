@@ -15,6 +15,7 @@ import {
   hanahanLocation,
   ladsonLocation,
   deconsolidationGuidePath,
+  devanningGuidePath,
   terminalsGuidePath,
   threePlPath,
   transloadGuidePath,
@@ -454,7 +455,14 @@ export default function DevanningPage() {
             >
               3PL warehouse in Charleston, SC
             </Link>
-            .
+            . A longer walkthrough is the{" "}
+            <Link
+              href={devanningGuidePath}
+              style={{ color: colors.accent, textDecoration: "underline" }}
+            >
+              container devanning Charleston
+            </Link>{" "}
+            guide.
           </p>
 
           <div
@@ -608,7 +616,15 @@ export default function DevanningPage() {
           >
             Both facilities sit within 25 miles of all three SC Ports
             Authority ocean terminals. Peak throughput is 30 containers/day,
-            scaled by container type and product mix.
+            scaled by container type and product mix. A longer walkthrough
+            of the unload is the{" "}
+            <Link
+              href={devanningGuidePath}
+              style={{ color: colors.accent, textDecoration: "underline" }}
+            >
+              container devanning Charleston
+            </Link>{" "}
+            guide.
           </p>
         </div>
       </section>

@@ -269,6 +269,15 @@ export const transloadServicePath = "/services/transloading";
 export const deconsolidationGuidePath =
   "/guides/container-deconsolidation-port-of-charleston";
 
+// Guide that explains container devanning at the Port of Charleston
+// in plain language, using only facts already published on
+// /services/devanning, /services/transloading, /services/cross-dock,
+// /services/deconsolidation, /services/bonded-storage,
+// /services/general-order, /services/drayage, /facility, /faq, /quote,
+// and the location pages. No rate is added here.
+export const devanningGuidePath =
+  "/guides/container-devanning-port-of-charleston";
+
 // Guide for choosing a 3PL warehouse near the Port of Charleston, using
 // only facts already published on /3pl-charleston-sc, the service pages,
 // /facility, /faq, /quote, /contact, and the location pages.
@@ -360,6 +369,14 @@ export const guides = [
       "Break a single inbound container or trailer into multiple outbound shipments — by customer, by store, by region. Especially useful for importers consolidating overseas to save ocean freight, then needing the cargo split once it lands.",
     footerLabel: "Deconsolidation Charleston",
     service: serviceByHref("/services/deconsolidation"),
+  },
+  {
+    path: devanningGuidePath,
+    title: "What container devanning is at the Port of Charleston",
+    summary:
+      "Hand-unload an ocean container at the warehouse, with a piece-count audit against the bill of lading. From a sealed container to a signed tally, with exception photos.",
+    footerLabel: "Devanning Charleston",
+    service: serviceByHref("/services/devanning"),
   },
   {
     path: threePlGuidePath,

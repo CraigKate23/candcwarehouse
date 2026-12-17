@@ -8,6 +8,7 @@ import {
   buttonSecondary,
   colors,
   container,
+  devanningGuidePath,
   eyebrow,
   fonts,
   goGuidePath,
@@ -110,6 +111,7 @@ const RELATED: { href: string; label: string }[] = [
   { href: "/services/transloading", label: "Container transloading" },
   { href: "/services/cross-dock", label: "Cross-dock" },
   { href: "/services/devanning", label: "Container devanning in Charleston" },
+  { href: devanningGuidePath, label: "Container devanning at the Port of Charleston" },
   { href: "/services/deconsolidation", label: "Port of Charleston deconsolidation" },
   { href: "/services/drayage", label: "Drayage" },
   { href: "/services/bonded-storage", label: "Bonded storage" },
@@ -498,6 +500,11 @@ export default function TransloadingPortOfCharlestonPage() {
             staged to rack, cross-docked to the outbound carrier, or
             palletized per the SOP. When the freight moves straight to
             outbound staging with no put-away, that handoff is transloading.
+            The plain-language page for that unload is the{" "}
+            <Link href={devanningGuidePath} style={linkStyle}>
+              container devanning Charleston
+            </Link>{" "}
+            guide.
           </p>
           <p style={ledeStyle}>
             <Link href="/services/deconsolidation" style={linkStyle}>
