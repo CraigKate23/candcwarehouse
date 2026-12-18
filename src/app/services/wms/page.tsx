@@ -225,7 +225,7 @@ export default function WmsPage() {
                   href="/services/fba-prep"
                   style={{ color: colors.accent, textDecoration: "underline" }}
                 >
-                  FBA prep
+                  Amazon FBA prep in Charleston, SC
                 </Link>
                 .
               </>

@@ -385,12 +385,11 @@ export default function LadsonLocationPage() {
             <Link href="/services/overweight-reworking" style={linkStyle}>
               Overweight reworking
             </Link>{" "}
-            is handled at this dock. Amazon-bound freight can
-            use{" "}
+            is handled at this dock.             Amazon-bound freight can use{" "}
             <Link href="/services/fba-prep" style={linkStyle}>
-              Amazon FBA prep
+              Amazon FBA prep in Charleston, SC
             </Link>
-            , already listed for this address            . The same services, run as one
+            , already listed for this address. The same services, run as one
             operation, are the{" "}
             <Link href={threePlPath} style={linkStyle}>
               third-party logistics warehouse in Charleston, SC

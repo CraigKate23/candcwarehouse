@@ -933,7 +933,7 @@ export default function DevanningPage() {
                       textDecoration: "underline",
                     }}
                   >
-                    FBA prep
+                    Amazon FBA prep in Charleston, SC
                   </Link>{" "}
                   for the full process.
                 </>

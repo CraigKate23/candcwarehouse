@@ -214,9 +214,13 @@ export default function HanahanLocationPage() {
             <Link href="/services/drayage" style={linkStyle}>
               drayage
             </Link>
-            , and{" "}
+            ,{" "}
             <Link href="/services/cross-dock" style={linkStyle}>
               cross docking in Charleston, SC
+            </Link>
+            , and{" "}
+            <Link href="/services/fba-prep" style={linkStyle}>
+              Amazon FBA prep
             </Link>
             , plus the rest of the ten below.
           </p>
