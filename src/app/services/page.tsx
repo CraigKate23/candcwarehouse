@@ -643,7 +643,9 @@ export default function ServicesPage() {
                           ? "Container deconsolidation in Charleston, SC →"
                           : s.id === "cross-dock"
                             ? "Cross docking in Charleston, SC →"
-                            : `Full ${s.title.toLowerCase()} details →`}
+                            : s.id === "fba-prep"
+                              ? "Amazon FBA prep in Charleston, SC →"
+                              : `Full ${s.title.toLowerCase()} details →`}
                   </Link>
                 )}
               </article>

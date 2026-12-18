@@ -175,7 +175,19 @@ export default function PickPackPage() {
           },
           {
             label: "Not an FBA forward",
-            body: "Amazon's prep rules are a different service. Pick and pack is your order, your customer, your carrier.",
+            body: (
+              <>
+                Amazon&apos;s prep rules are a different service. Pick and pack
+                is your order, your customer, your carrier. That prep line is{" "}
+                <Link
+                  href="/services/fba-prep"
+                  style={{ color: colors.accent, textDecoration: "underline" }}
+                >
+                  Amazon FBA prep in Charleston, SC
+                </Link>
+                .
+              </>
+            ),
           },
         ]}
       />

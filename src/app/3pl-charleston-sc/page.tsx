@@ -531,7 +531,7 @@ export default function ThreePlCharlestonPage() {
           </p>
           <p style={ledeStyle}>
             <Link href="/services/fba-prep" style={linkStyle}>
-              Amazon FBA prep
+              Amazon FBA prep in Charleston, SC
             </Link>{" "}
             is booked as different work from pick and pack. Amazon stopped
             prepping seller inventory at its US fulfillment centers on
