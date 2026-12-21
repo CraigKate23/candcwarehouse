@@ -25,6 +25,7 @@ import {
   terminalsGuidePath,
   threePlPath,
   transloadGuidePath,
+  crossDockGuidePath,
 } from "../../components/styles";
 
 // Facts on this page are restated from pages already on the site:
@@ -278,7 +279,12 @@ export default function CrossDockPage() {
             <Link href={threePlPath} style={linkStyle}>
               3PL warehouse in Charleston, SC
             </Link>
-            .
+            . A longer walkthrough of what cross docking is at the Port of
+            Charleston is the{" "}
+            <Link href={crossDockGuidePath} style={linkStyle}>
+              Port of Charleston cross docking
+            </Link>{" "}
+            guide.
           </>
         }
       />

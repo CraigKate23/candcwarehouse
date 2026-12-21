@@ -11,6 +11,7 @@ import {
   fonts,
   hanahanLocation,
   deconsolidationGuidePath,
+  crossDockGuidePath,
   ladsonLocation,
   terminalsGuidePath,
 } from "../../components/styles";
@@ -222,7 +223,11 @@ export default function DeconsolidationPage() {
             <Link href="/services/cross-dock" style={linkStyle}>
               cross-dock in Charleston
             </Link>
-            . The port-direct version of that handoff, off the chassis and
+            . What that no-storage shape is at the port is the{" "}
+            <Link href={crossDockGuidePath} style={linkStyle}>
+              Port of Charleston cross docking
+            </Link>{" "}
+            guide. The port-direct version of that handoff, off the chassis and
             straight to outbound staging, is the{" "}
             <Link href="/services/transloading" style={linkStyle}>
               transloading warehouse near the Port of Charleston

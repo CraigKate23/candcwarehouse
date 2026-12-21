@@ -15,6 +15,7 @@ import {
   ladsonLocation,
   terminalsGuidePath,
   transloadGuidePath,
+  crossDockGuidePath,
 } from "../../components/styles";
 
 // Marker style for facts Greg still needs to confirm. Mirrors the
@@ -698,7 +699,14 @@ export default function DrayagePage() {
                   >
                     cross docking in Charleston, SC
                   </Link>
-                  . A consolidated container that has to become several
+                  . The walkthrough of that dock flow is the{" "}
+                  <Link
+                    href={crossDockGuidePath}
+                    style={{ color: colors.accent, textDecoration: "underline" }}
+                  >
+                    Port of Charleston cross docking
+                  </Link>{" "}
+                  guide. A consolidated container that has to become several
                   outbound shipments is{" "}
                   <Link
                     href="/services/deconsolidation"
