@@ -19,6 +19,7 @@ import {
   threePlPath,
   transloadGuidePath,
   transloadServicePath,
+  crossDockGuidePath,
 } from "../../components/styles";
 
 // Distances, routes, and "about N miles" lines come from
@@ -541,7 +542,12 @@ export default function PortOfCharlestonTerminalsPage() {
             <Link href="/services/deconsolidation" style={linkStyle}>
               Port of Charleston deconsolidation
             </Link>{" "}
-            are the related services on the services list. Run from both
+            are the related services on the services list. The walkthrough
+            of freight in one dock and out the other is the{" "}
+            <Link href={crossDockGuidePath} style={linkStyle}>
+              Port of Charleston cross docking
+            </Link>{" "}
+            guide. Run from both
             buildings, they are the{" "}
             <Link href={threePlPath} style={linkStyle}>
               third-party logistics warehouse in Charleston, SC
@@ -634,6 +640,12 @@ export default function PortOfCharlestonTerminalsPage() {
               <TextLink
                 href={transloadGuidePath}
                 label="Transloading Charleston"
+              />
+            </li>
+            <li>
+              <TextLink
+                href={crossDockGuidePath}
+                label="Cross docking Charleston"
               />
             </li>
           </ul>

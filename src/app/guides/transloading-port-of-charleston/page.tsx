@@ -16,6 +16,7 @@ import {
   ladsonLocation,
   terminalsGuidePath,
   transloadGuidePath,
+  crossDockGuidePath,
 } from "../../components/styles";
 
 // Facts on this page are restated from pages already on the site:
@@ -110,6 +111,7 @@ const hanahanMiles = buildingMiles(hanahanLocation.drives);
 const RELATED: { href: string; label: string }[] = [
   { href: "/services/transloading", label: "Container transloading" },
   { href: "/services/cross-dock", label: "Cross-dock" },
+  { href: crossDockGuidePath, label: "Cross docking at the Port of Charleston" },
   { href: "/services/devanning", label: "Container devanning in Charleston" },
   { href: devanningGuidePath, label: "Container devanning at the Port of Charleston" },
   { href: "/services/deconsolidation", label: "Port of Charleston deconsolidation" },
@@ -449,7 +451,12 @@ export default function TransloadingPortOfCharlestonPage() {
             out on
             another dock — without being put away into rack storage in
             between. It is the right shape when transit time matters more
-            than storage cost. Transloading is that shape when the inbound is
+            than storage cost. The importer walkthrough of that floor work
+            is the{" "}
+            <Link href={crossDockGuidePath} style={linkStyle}>
+              Port of Charleston cross docking
+            </Link>{" "}
+            guide. Transloading is that shape when the inbound is
             a container off the port: off the chassis, devanned on the dock,
             straight to outbound staging.
           </p>

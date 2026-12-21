@@ -257,6 +257,15 @@ export const goGuidePath =
 export const transloadGuidePath =
   "/guides/transloading-port-of-charleston";
 
+// Guide that explains cross docking at the Port of Charleston in plain
+// language, using only facts already published on /services/cross-dock,
+// /services/transloading, /services/deconsolidation, /services/devanning,
+// /services/drayage, /facility, /faq, and the location pages.
+// Informational intent. The service page remains /services/cross-dock.
+// No rate is added here.
+export const crossDockGuidePath =
+  "/guides/cross-docking-port-of-charleston";
+
 // Dedicated service URL for that same handoff. It is the port-direct
 // version of cross-dock, so it stays off the ten-item `serviceLinks` list.
 export const transloadServicePath = "/services/transloading";
@@ -361,6 +370,14 @@ export const guides = [
       label: "Container transloading",
       href: transloadServicePath,
     },
+  },
+  {
+    path: crossDockGuidePath,
+    title: "What cross docking is at the Port of Charleston",
+    summary:
+      "Freight in on one dock, sorted, and tendered back out without rack storage. Cross-docking is when freight comes in on one dock, gets sorted, and is immediately tendered back out on another dock — without being put away into rack storage in between.",
+    footerLabel: "Cross docking Charleston",
+    service: serviceByHref("/services/cross-dock"),
   },
   {
     path: deconsolidationGuidePath,

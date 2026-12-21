@@ -16,6 +16,7 @@ import {
   threePlPath,
   transloadGuidePath,
   transloadServicePath,
+  crossDockGuidePath,
 } from "../../components/styles";
 import {
   CardGrid,
@@ -241,7 +242,11 @@ export default function TransloadingPage() {
             <Link href="/services/cross-dock" style={linkStyle}>
               cross docking in Charleston, SC
             </Link>
-            . {business.name} has been family-run since {business.foundedYear}.
+            . The importer walkthrough of that floor work is the{" "}
+            <Link href={crossDockGuidePath} style={linkStyle}>
+              Port of Charleston cross docking
+            </Link>{" "}
+            guide. {business.name} has been family-run since {business.foundedYear}.
             The same buildings are the{" "}
             <Link href={threePlPath} style={linkStyle}>
               3PL warehouse in Charleston, SC
