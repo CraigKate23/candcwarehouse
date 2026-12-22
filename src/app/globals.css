@@ -173,6 +173,13 @@ img {
   .service-highlights {
     grid-template-columns: 1fr !important;
   }
+  .services-guides-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+.services-guide-card:hover {
+  border-color: var(--accent) !important;
 }
 
 /* /quote — stack form + sidebar on tablet/mobile, collapse 2-col contact grid */

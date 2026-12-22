@@ -5,17 +5,28 @@ import { LadsonLink } from "../components/LadsonLink";
 import { JsonLd } from "../components/service-blocks";
 import { servicesHubJsonLd } from "../components/structured-data";
 import {
+  bondedGuidePath,
   business,
   buttonPrimary,
   buttonSecondary,
   cardStyle,
   colors,
   container,
+  crossDockGuidePath,
+  deconsolidationGuidePath,
+  devanningGuidePath,
   eyebrow,
+  fbaGuidePath,
   fonts,
+  goGuidePath,
+  guidesPath,
   hanahanLocation,
   ladsonLocation,
+  terminalsGuidePath,
+  threePlGuidePath,
   threePlPath,
+  transloadGuidePath,
+  warehouseSpaceGuidePath,
 } from "../components/styles";
 
 // Marker style for facts Greg still needs to confirm. Mirrors the
@@ -307,9 +318,77 @@ const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "https://www.candcwarehouse.com";
 
 const TITLE = "Warehouse Services Charleston SC | Bonded & GO | C&C";
+// 150 characters. Hub snippet: bonded, General Order, and the port-side
+// floor work, including the commercial-growth queries.
 const DESCRIPTION =
-  "Bonded storage, General Order, devanning, overweight container reworking, drayage, cross-dock, deconsolidation, WMS, and pick & pack — all run out of one Ladson, SC facility minutes from the Port of Charleston.";
+  "Bonded and General Order storage, devanning, overweight reworking, drayage, cross docking, transloading, and FBA prep near the Port of Charleston, SC.";
 const H1 = "Warehouse Services near the Port of Charleston";
+
+// Commercial-growth guides first, then the remaining importer guides.
+// Labels and one-sentence descriptions restate facts already on the site.
+const IMPORTER_GUIDES: { href: string; label: string; description: string }[] =
+  [
+    {
+      href: fbaGuidePath,
+      label: "Port of Charleston to Amazon FBA",
+      description:
+        "Terminal pickup, a piece-count devan, an optional bond hold, then FBA prep and forwarding.",
+    },
+    {
+      href: crossDockGuidePath,
+      label: "Cross docking at the Port of Charleston",
+      description:
+        "Freight in on one dock, sorted, and tendered back out without rack storage.",
+    },
+    {
+      href: threePlGuidePath,
+      label: "Choosing a 3PL warehouse in Charleston, SC",
+      description:
+        "A checklist covering miles to the terminals, a CBP Class 3 bond, and the floor work after the container lands.",
+    },
+    {
+      href: transloadGuidePath,
+      label: "Transloading at the Port of Charleston",
+      description:
+        "A container off the chassis, devanned on the dock, and straight to outbound staging.",
+    },
+    {
+      href: deconsolidationGuidePath,
+      label: "Container deconsolidation at the Port of Charleston",
+      description:
+        "Break a single inbound container or trailer into multiple outbound shipments by customer, store, or region.",
+    },
+    {
+      href: devanningGuidePath,
+      label: "Container devanning at the Port of Charleston",
+      description:
+        "Hand-unload an ocean container with a piece-count audit against the bill of lading.",
+    },
+    {
+      href: bondedGuidePath,
+      label: "Bonded warehouse at the Port of Charleston",
+      description:
+        "Hold imported cargo on bond so duty is not owed until it is entered for consumption.",
+    },
+    {
+      href: goGuidePath,
+      label: "General Order cargo at the Port of Charleston",
+      description:
+        "When freight goes unclaimed past the 15-day window at the port, CBP moves it to a GO warehouse.",
+    },
+    {
+      href: terminalsGuidePath,
+      label: "Port of Charleston terminal distances",
+      description:
+        "Published miles from Ladson and Hanahan to Wando Welch, North Charleston Terminal, Hugh K. Leatherman, and Inland Port Greer.",
+    },
+    {
+      href: warehouseSpaceGuidePath,
+      label: "Warehouse space in Ladson and Hanahan, SC",
+      description:
+        "A lease is a term on a building you staff and equip; a public or 3PL warehouse is space and handling on a floor that already runs.",
+    },
+  ];
 
 export const metadata: Metadata = {
   title: {
@@ -325,8 +404,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: PATH,
     title: TITLE,
-    description:
-      "Bonded, GO, devanning, overweight reworking, drayage, cross-dock, deconsolidation, WMS, pick & pack — Port of Charleston.",
+    description: DESCRIPTION,
     images: [
       {
         url: "/images/og-default.jpg",
@@ -649,6 +727,99 @@ export default function ServicesPage() {
                   </Link>
                 )}
               </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Importer guides — internal links from the services hub */}
+      <section
+        style={{
+          padding: "64px 0 56px",
+          background: colors.paper,
+          borderTop: `1px solid ${colors.line}`,
+        }}
+      >
+        <div style={container}>
+          <div style={eyebrow}>Importer guides</div>
+          <h2
+            style={{
+              fontFamily: fonts.heading,
+              fontSize: "clamp(26px, 3vw, 34px)",
+              fontWeight: 700,
+              marginTop: 10,
+              maxWidth: 760,
+            }}
+          >
+            Port of Charleston importer guides
+          </h2>
+          <p
+            style={{
+              fontFamily: fonts.body,
+              fontSize: 16.5,
+              lineHeight: 1.65,
+              color: colors.steel,
+              marginTop: 14,
+              maxWidth: 760,
+            }}
+          >
+            These guides restate facts already published on the service and
+            location pages. Start with the{" "}
+            <Link
+              href={guidesPath}
+              style={{ color: colors.accent, textDecoration: "underline" }}
+            >
+              Port of Charleston importer guides
+            </Link>{" "}
+            hub, or open a walkthrough below.
+          </p>
+          <div
+            className="services-guides-grid"
+            style={{
+              marginTop: 28,
+              display: "grid",
+              gridTemplateColumns: "repeat(2, 1fr)",
+              gap: 16,
+            }}
+          >
+            {IMPORTER_GUIDES.map((guide) => (
+              <Link
+                key={guide.href}
+                href={guide.href}
+                className="services-guide-card"
+                style={{
+                  display: "block",
+                  background: colors.paperDeep,
+                  border: `1px solid ${colors.line}`,
+                  borderRadius: 12,
+                  padding: 20,
+                  textDecoration: "none",
+                  color: "inherit",
+                }}
+              >
+                <div
+                  style={{
+                    fontFamily: fonts.heading,
+                    fontSize: 17,
+                    fontWeight: 600,
+                    color: colors.ink,
+                    lineHeight: 1.3,
+                  }}
+                >
+                  {guide.label}
+                </div>
+                <p
+                  style={{
+                    fontFamily: fonts.body,
+                    fontSize: 14.5,
+                    lineHeight: 1.55,
+                    color: colors.steel,
+                    margin: "8px 0 0",
+                  }}
+                >
+                  {guide.description}
+                </p>
+              </Link>
             ))}
           </div>
         </div>

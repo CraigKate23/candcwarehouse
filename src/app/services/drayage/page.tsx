@@ -46,8 +46,10 @@ export const metadata: Metadata = {
   title: {
     absolute: "Port of Charleston Drayage | Wando, NCT, Leatherman | C&C",
   },
+  // 153 characters. Core terms: Port of Charleston drayage, Wando Welch,
+  // NCT, Leatherman, Ladson/Hanahan warehouse.
   description:
-    "Short-haul container drayage between the SC Ports Authority terminals (Wando Welch, NCT, Hugh K. Leatherman) and the C&C Warehouse bonded floor in Ladson, SC. In-bond capable, per-diem aware, same crew unloads at the dock.",
+    "Port of Charleston drayage from Wando Welch, NCT, and Leatherman terminals to the C&C warehouse in Ladson and Hanahan, SC. Same crew unloads at the dock.",
   alternates: {
     canonical: "/services/drayage",
   },
@@ -58,7 +60,7 @@ export const metadata: Metadata = {
     url: "/services/drayage",
     title: "Port of Charleston Drayage | Wando, NCT, Leatherman | C&C",
     description:
-      "Short-haul container moves between Wando Welch, NCT, and Leatherman and the C&C bonded warehouse — in-bond capable, heavy-haul chassis available, devan ready at the dock.",
+      "Port of Charleston drayage from Wando Welch, NCT, and Leatherman terminals to the C&C warehouse in Ladson and Hanahan, SC. Same crew unloads at the dock.",
     images: [
       {
         url: "/images/og-default.jpg",
