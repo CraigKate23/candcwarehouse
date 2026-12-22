@@ -41,8 +41,10 @@ export const metadata: Metadata = {
   title: {
     absolute: "Overweight Container Reworking Charleston SC | C&C Warehouse",
   },
+  // 147 characters. Core terms: overweight container reworking, Port of
+  // Charleston, SC, highway-legal loads, drayage.
   description:
-    "Overweight ocean containers split, re-palletized, and redistributed across legal-weight outbound loads at C&C Warehouse in Ladson, SC. Weight tickets and BOLs in hand — minutes from the Port of Charleston.",
+    "Overweight container reworking near the Port of Charleston, SC: split, re-palletize, and redistribute cargo into highway-legal loads after drayage.",
   alternates: {
     canonical: "/services/overweight-reworking",
   },
@@ -53,7 +55,7 @@ export const metadata: Metadata = {
     url: "/services/overweight-reworking",
     title: "Overweight Container Reworking Charleston SC | C&C Warehouse",
     description:
-      "Split, re-palletize, and redistribute overweight ocean containers into FHWA legal-weight outbound loads — with certified weight tickets and BOLs ready for the driver.",
+      "Overweight container reworking near the Port of Charleston, SC: split, re-palletize, and redistribute cargo into highway-legal loads after drayage.",
     images: [
       {
         url: "/images/og-default.jpg",
