@@ -14,8 +14,9 @@ import { JsonLd } from "../components/service-blocks";
 
 const PATH = "/contact";
 const TITLE = "Contact C&C Warehouse | Ladson & Hanahan, SC";
+// 149 characters. Phone, email, both cities, the port, and published hours.
 const DESCRIPTION =
-  "Call C&C Warehouse at (843) 818-2332 or email information@candcwarehouse.com. Ladson and Hanahan, SC, near the Port of Charleston. Mon–Fri 8:00 a.m.–4:30 p.m.";
+  "Call C&C Warehouse at (843) 818-2332 or information@candcwarehouse.com. Ladson & Hanahan, SC near the Port of Charleston. Mon–Fri 8:00 a.m.–4:30 p.m.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
