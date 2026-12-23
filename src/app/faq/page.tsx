@@ -6,6 +6,8 @@ import {
   buttonSecondary,
   colors,
   container,
+  crossDockGuidePath,
+  deconsolidationGuidePath,
   eyebrow,
   fbaGuidePath,
   fonts,
@@ -13,6 +15,7 @@ import {
   hanahanLocation,
   ladsonLocation,
   terminalsGuidePath,
+  threePlGuidePath,
   threePlPath,
   transloadGuidePath,
   transloadServicePath,
@@ -21,8 +24,10 @@ import { JsonLd, faqJsonLd } from "../components/service-blocks";
 
 const PATH = "/faq";
 const TITLE = "Warehouse FAQ | Bonded, GO & Charleston Port | C&C";
+// 143 characters. Bonded, General Order, FBA prep, cross docking,
+// transloading, 3PL, Ladson & Hanahan, and the Port of Charleston.
 const DESCRIPTION =
-  "Answers on C&C Warehouse's CBP Class 3 bonded storage, General Order, devanning, drayage, and the Ladson and Hanahan, SC facilities near the Port of Charleston.";
+  "Bonded storage, General Order, FBA prep, cross docking, transloading, and 3PL FAQ for C&C in Ladson & Hanahan, SC, near the Port of Charleston.";
 
 const FAQ: { q: string; a: string }[] = [
   {
@@ -56,6 +61,26 @@ const FAQ: { q: string; a: string }[] = [
   {
     q: "How do I reach someone or request a quote?",
     a: "Call (843) 818-2332, email information@candcwarehouse.com, or use the quote form. Hours published on the site are Monday through Friday, 8:00 a.m. to 4:30 p.m. The customer portal for inventory is portal.candcwarehouse.com.",
+  },
+  {
+    q: "Do you offer Amazon FBA prep in Charleston, SC?",
+    a: "Yes. Amazon FBA prep in Charleston, SC covers inspection, FNSKU labeling, polybagging with suffocation warnings, bubble wrap, and bundling. Inbound can be a container from the Port of Charleston, LTL from a supplier, or parcel. The container path is devan and prep in one facility in Ladson or Hanahan. Forwarding is carton or pallet, labeled and tendered on Amazon partnered-carrier rates. As of January 1, 2026, Amazon no longer labels, bags, or preps inventory at its US fulfillment centers. A rate is not printed on the service page or the Port of Charleston to Amazon FBA guide.",
+  },
+  {
+    q: "What is cross docking in Charleston, SC near the Port of Charleston?",
+    a: "Cross docking in Charleston, SC near the Port of Charleston is freight in on one dock, sorted, and tendered back out on another dock without being put away into rack storage. It runs at the Ladson and Hanahan buildings. Drayage from Wando Welch, North Charleston Terminal, and Hugh K. Leatherman is the inbound leg. Same-day when the inbound and outbound windows align. When the outbound carrier does not pull until the following day, the freight is staged on the floor, not in the rack. Transloading is the port-direct version of this cross-dock.",
+  },
+  {
+    q: "What is transloading near the Port of Charleston, SC?",
+    a: "Transloading near the Port of Charleston, SC is the port-direct devan and cross-dock. The ocean container comes off the chassis at the warehouse dock, the freight is unloaded there, and it goes straight to outbound staging. There is no put-away, no rack pull, and no second touch. It runs at both buildings in Ladson and Hanahan. The inbound leg is drayage from Wando Welch, North Charleston Terminal, and Hugh K. Leatherman. The cargo touches the floor, and it does not dwell.",
+  },
+  {
+    q: "What is container deconsolidation in Charleston, SC?",
+    a: "Container deconsolidation in Charleston, SC breaks one inbound container or trailer into multiple outbound shipments — by customer, by store, or by region. The split is done on the warehouse floor in Ladson and Hanahan, near the Port of Charleston. Floor-loaded freight is devanned and piece-counted first, then sorted to destination. Palletized freight is broken down only as far as the manifest requires. Each destination leaves on its own house BOL, as LTL or truckload.",
+  },
+  {
+    q: "What is a 3PL warehouse in Charleston, SC?",
+    a: "C&C Warehouse is a 3PL warehouse in Charleston, SC — a third-party logistics warehouse near the Port of Charleston, family-run since 1998. It is a CBP Class 3 bonded warehouse — an importer's private bonded warehouse — and a CBP-designated General Order facility in Ladson and Hanahan. The listed work includes bonded storage, General Order storage, devanning, overweight reworking, drayage, cross-dock, deconsolidation, WMS-tracked inventory, pick and pack, and Amazon FBA prep. Both buildings sit within 25 miles of Wando Welch, North Charleston Terminal, and Hugh K. Leatherman.",
   },
 ];
 
@@ -105,26 +130,44 @@ const GO_QUESTION =
 
 const SERVICES_QUESTION = "Which services do you actually perform?";
 
+const FBA_QUESTION = "Do you offer Amazon FBA prep in Charleston, SC?";
+
+const CROSS_DOCK_QUESTION =
+  "What is cross docking in Charleston, SC near the Port of Charleston?";
+
+const TRANSLOAD_QUESTION =
+  "What is transloading near the Port of Charleston, SC?";
+
+const DECON_QUESTION = "What is container deconsolidation in Charleston, SC?";
+
+const THREE_PL_QUESTION = "What is a 3PL warehouse in Charleston, SC?";
+
 const LINKS: { href: string; label: string }[] = [
   { href: "/services/bonded-storage", label: "Bonded storage" },
   { href: "/services/general-order", label: "General Order" },
   { href: "/services/devanning", label: "Devanning" },
   { href: "/services/overweight-reworking", label: "Overweight reworking" },
   { href: "/services/drayage", label: "Drayage" },
-  { href: "/services/cross-dock", label: "Cross-dock" },
+  { href: "/services/cross-dock", label: "Cross docking in Charleston, SC" },
+  { href: crossDockGuidePath, label: "Cross docking, Port of Charleston" },
   {
     href: transloadServicePath,
     label: "Transloading warehouse near the Port of Charleston, SC",
   },
   { href: "/services/deconsolidation", label: "Container deconsolidation Charleston" },
+  {
+    href: deconsolidationGuidePath,
+    label: "Container deconsolidation, Port of Charleston",
+  },
   { href: "/services/wms", label: "WMS inventory" },
   { href: "/services/pick-pack", label: "Pick and pack" },
-  { href: "/services/fba-prep", label: "FBA prep" },
+  { href: "/services/fba-prep", label: "Amazon FBA prep in Charleston, SC" },
   { href: "/facility", label: "Facility" },
   {
     href: threePlPath,
     label: "Third-party logistics warehouse in Charleston, SC",
   },
+  { href: threePlGuidePath, label: "Choosing a 3PL warehouse in Charleston, SC" },
   { href: terminalsGuidePath, label: "Port of Charleston terminals" },
   { href: fbaGuidePath, label: "Port of Charleston to Amazon FBA" },
   { href: goGuidePath, label: "General Order cargo, Port of Charleston" },
@@ -133,6 +176,11 @@ const LINKS: { href: string; label: string }[] = [
   { href: hanahanLocation.path, label: hanahanLocation.query },
   { href: "/contact", label: "Contact" },
 ];
+
+const answerLinkStyle = {
+  color: colors.accent,
+  textDecoration: "underline",
+} as const;
 
 export default function FaqPage() {
   return (
@@ -171,7 +219,8 @@ export default function FaqPage() {
               maxWidth: 760,
             }}
           >
-            Charleston, Ladson, and Hanahan, South Carolina.
+            Bonded storage, General Order, and Port of Charleston warehouse
+            services in Charleston, Ladson, and Hanahan.
           </p>
           <p
             style={{
@@ -183,7 +232,10 @@ export default function FaqPage() {
               maxWidth: 760,
             }}
           >
-            Short answers from what this site already states. Square footage,
+            Short answers from what this site already states. These cover
+            bonded storage, General Order, and Port of Charleston warehouse
+            services, including Amazon FBA prep, cross docking, transloading,
+            container deconsolidation, and 3PL warehousing. Square footage,
             terminal miles, and the service list match the facility and
             services pages. Fees that are not printed there are not printed
             here either. The buildings are the{" "}
@@ -286,6 +338,82 @@ export default function FaqPage() {
                         transloading warehouse near the Port of Charleston, SC
                       </Link>
                       .
+                    </>
+                  ) : null}
+                  {f.q === FBA_QUESTION ? (
+                    <>
+                      {" "}
+                      The service page is{" "}
+                      <Link href="/services/fba-prep" style={answerLinkStyle}>
+                        Amazon FBA prep in Charleston, SC
+                      </Link>
+                      . The longer walkthrough is the{" "}
+                      <Link href={fbaGuidePath} style={answerLinkStyle}>
+                        Port of Charleston to Amazon FBA
+                      </Link>{" "}
+                      guide.
+                    </>
+                  ) : null}
+                  {f.q === CROSS_DOCK_QUESTION ? (
+                    <>
+                      {" "}
+                      The service page is{" "}
+                      <Link href="/services/cross-dock" style={answerLinkStyle}>
+                        cross docking in Charleston, SC
+                      </Link>
+                      . The importer guide is{" "}
+                      <Link href={crossDockGuidePath} style={answerLinkStyle}>
+                        cross docking at the Port of Charleston
+                      </Link>
+                      .
+                    </>
+                  ) : null}
+                  {f.q === TRANSLOAD_QUESTION ? (
+                    <>
+                      {" "}
+                      The service page is the{" "}
+                      <Link href={transloadServicePath} style={answerLinkStyle}>
+                        transloading warehouse near the Port of Charleston, SC
+                      </Link>
+                      . The walkthrough is the{" "}
+                      <Link href={transloadGuidePath} style={answerLinkStyle}>
+                        transloading Charleston
+                      </Link>{" "}
+                      guide.
+                    </>
+                  ) : null}
+                  {f.q === DECON_QUESTION ? (
+                    <>
+                      {" "}
+                      The service page is{" "}
+                      <Link
+                        href="/services/deconsolidation"
+                        style={answerLinkStyle}
+                      >
+                        container deconsolidation in Charleston, SC
+                      </Link>
+                      . The importer guide is{" "}
+                      <Link
+                        href={deconsolidationGuidePath}
+                        style={answerLinkStyle}
+                      >
+                        container deconsolidation at the Port of Charleston
+                      </Link>
+                      .
+                    </>
+                  ) : null}
+                  {f.q === THREE_PL_QUESTION ? (
+                    <>
+                      {" "}
+                      The warehouse page is the{" "}
+                      <Link href={threePlPath} style={answerLinkStyle}>
+                        3PL warehouse in Charleston, SC
+                      </Link>
+                      . The checklist is the{" "}
+                      <Link href={threePlGuidePath} style={answerLinkStyle}>
+                        choosing a 3PL warehouse in Charleston, SC
+                      </Link>{" "}
+                      guide.
                     </>
                   ) : null}
                 </p>

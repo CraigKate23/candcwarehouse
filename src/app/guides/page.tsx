@@ -23,13 +23,17 @@ const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "https://www.candcwarehouse.com";
 
 const TITLE = "Port of Charleston Importer Guides | C&C Warehouse";
+// JSON-LD keeps the longer hub description already published on this page.
 const DESCRIPTION =
   "Importer guides for the Port of Charleston: devanning, warehouse space, terminals, Amazon FBA, General Order, transloading, cross docking, deconsolidation, and choosing a 3PL.";
+// 143 characters. Same guide topics, shortened for the search snippet.
+const META_DESCRIPTION =
+  "Port of Charleston guides: devanning, terminals, Amazon FBA, General Order, transloading, cross docking, deconsolidation, warehouse space, 3PL.";
 const H1 = "Port of Charleston importer guides";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
-  description: DESCRIPTION,
+  description: META_DESCRIPTION,
   alternates: { canonical: PATH },
   openGraph: {
     type: "website",
@@ -37,7 +41,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: PATH,
     title: TITLE,
-    description: DESCRIPTION,
+    description: META_DESCRIPTION,
     images: [
       {
         url: "/images/og-default.jpg",

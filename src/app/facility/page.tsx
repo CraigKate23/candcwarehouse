@@ -23,8 +23,12 @@ const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "https://www.candcwarehouse.com";
 
 const TITLE = "Warehouse Space Ladson & Hanahan SC | C&C Warehouse";
+// JSON-LD keeps the longer facility description already published on this page.
 const DESCRIPTION =
   "Two facilities totaling 90,000+ sq ft with 3,000+ racked pallet positions, minutes from the Port of Charleston terminals. US Customs Bonded, General Order approved.";
+// 145 characters. Same capacity, bond, and Port of Charleston facts.
+const META_DESCRIPTION =
+  "Two facilities totaling 90,000+ sq ft with 3,000+ racked pallet positions near the Port of Charleston. US Customs Bonded, General Order approved.";
 
 const pageJsonLd = facilityPageJsonLd(SITE_URL, {
   name: TITLE,
@@ -35,7 +39,7 @@ export const metadata: Metadata = {
   title: {
     absolute: TITLE,
   },
-  description: DESCRIPTION,
+  description: META_DESCRIPTION,
   alternates: {
     canonical: PATH,
   },
@@ -45,8 +49,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: PATH,
     title: TITLE,
-    description:
-      "Two facilities totaling 90,000+ sq ft near the Port of Charleston. Bonded, GO-approved, 3,000+ racked positions.",
+    description: META_DESCRIPTION,
     images: [
       {
         url: "/images/og-default.jpg",
