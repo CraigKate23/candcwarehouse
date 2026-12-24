@@ -24,8 +24,9 @@ const PATH = locationsPath;
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "https://www.candcwarehouse.com";
 
-const TITLE =
-  "Charleston Area Warehouse Locations | Ladson & Hanahan | C&C";
+// 55 characters. `absolute` keeps the layout template from appending
+// a second brand suffix.
+const TITLE = "Charleston Warehouse Locations | Ladson & Hanahan | C&C";
 const DESCRIPTION = `Two operating warehouses in the Charleston metro, not space for lease. ${ladsonLocation.badge} building: ${ladsonLocation.sqft} sq ft in ${ladsonLocation.city}. ${hanahanLocation.badge} building: ${hanahanLocation.sqft} sq ft in ${hanahanLocation.city}.`;
 const H1 = `Warehouse locations in ${ladsonLocation.city} and ${hanahanLocation.city}, ${ladsonLocation.state}`;
 

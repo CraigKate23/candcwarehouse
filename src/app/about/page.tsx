@@ -11,8 +11,11 @@ import {
   container,
   eyebrow,
   fonts,
+  guidesPath,
   hanahanLocation,
   ladsonLocation,
+  threePlPath,
+  transloadServicePath,
 } from "../components/styles";
 
 // Ethos cards — what we tell people about how we operate. These are
@@ -28,7 +31,7 @@ const ETHOS = [
   },
   {
     title: "Port-proximate",
-    body: "Ladson, SC puts us minutes from Wando Welch, North Charleston Terminal, and Hugh K. Leatherman. Drayage miles stay low.",
+    body: "Ladson and Hanahan, SC put us minutes from Wando Welch, North Charleston Terminal, and Hugh K. Leatherman. Drayage miles stay low.",
   },
   {
     title: "Hands-on",
@@ -107,8 +110,17 @@ const PATH = "/about";
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "https://www.candcwarehouse.com";
 
-const TITLE = `About Us | Family-Run Bonded Warehouse since ${business.foundedYear}`;
-const DESCRIPTION = `Family-run US Customs Bonded and General Order warehouse in Ladson, SC, serving Port of Charleston importers since ${business.foundedYear}.`;
+// 53 characters. `absolute` keeps the layout template (`%s · C&C Warehouse`)
+// from appending a second brand suffix.
+const TITLE = "About Us | Charleston SC Bonded & 3PL Warehouse | C&C";
+// 153 characters. Family-run since 1998, both buildings, bond/GO, and 3PL.
+const DESCRIPTION =
+  "Family-run since 1998, with 90,000+ sq ft across Ladson & Hanahan, SC. US Customs Bonded & General Order warehousing and Port of Charleston 3PL services.";
+
+const linkStyle = {
+  color: colors.accent,
+  textDecoration: "underline",
+} as const;
 
 const pageJsonLd = aboutPageJsonLd(SITE_URL, {
   name: TITLE,
@@ -116,7 +128,7 @@ const pageJsonLd = aboutPageJsonLd(SITE_URL, {
 });
 
 export const metadata: Metadata = {
-  title: TITLE,
+  title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: {
     canonical: PATH,
@@ -126,14 +138,14 @@ export const metadata: Metadata = {
     siteName: business.name,
     locale: "en_US",
     url: PATH,
-    title: `${TITLE} · ${business.name}`,
-    description: `Family-run US Customs Bonded and General Order warehouse in Ladson, SC, since ${business.foundedYear}.`,
+    title: TITLE,
+    description: DESCRIPTION,
     images: [
       {
         url: "/images/og-default.jpg",
         width: 1200,
         height: 630,
-        alt: "C&C Warehouse — family-run US Customs Bonded & General Order warehouse in Ladson, SC since 1998",
+        alt: "C&C Warehouse — family-run US Customs Bonded & General Order warehouse in Ladson and Hanahan, SC since 1998",
       },
     ],
   },
@@ -204,8 +216,8 @@ export default function AboutPage() {
             >
               Almost three decades later we&rsquo;re still family-run. Same
               phone number, same team making the calls, same focus on the
-              freight that comes off the water at Wando Welch and North
-              Charleston.
+              freight that comes off the water at Wando Welch, North
+              Charleston Terminal, and Hugh K. Leatherman.
             </p>
 
             <div
@@ -256,14 +268,19 @@ export default function AboutPage() {
               <Fact
                 label="Location"
                 value={
-                  <Link
-                    href={ladsonLocation.path}
-                    style={{ color: colors.accent, textDecoration: "underline" }}
-                  >
-                    {business.city}, {business.state}
-                  </Link>
+                  <>
+                    <Link href={ladsonLocation.path} style={linkStyle}>
+                      {ladsonLocation.city}
+                    </Link>
+                    {" & "}
+                    <Link href={hanahanLocation.path} style={linkStyle}>
+                      {hanahanLocation.city}
+                    </Link>
+                    {`, ${ladsonLocation.state}`}
+                  </>
                 }
               />
+              <Fact label="Capacity" value="90,000+ sq ft" />
               <Fact
                 label="Team experience"
                 value={`${business.teamExperienceYears}+ yrs combined`}
@@ -448,6 +465,95 @@ export default function AboutPage() {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      {/* Two buildings + internal links to port services */}
+      <section style={{ padding: "80px 0" }}>
+        <div style={container}>
+          <div style={eyebrow}>Where we operate</div>
+          <h2
+            style={{
+              fontFamily: fonts.heading,
+              fontSize: "clamp(26px, 3.2vw, 36px)",
+              fontWeight: 700,
+              marginTop: 10,
+              maxWidth: 760,
+            }}
+          >
+            Two Charleston-area buildings, one port-focused operation.
+          </h2>
+          <p
+            style={{
+              fontFamily: fonts.body,
+              fontSize: 17,
+              lineHeight: 1.65,
+              color: colors.steel,
+              marginTop: 18,
+              maxWidth: 760,
+            }}
+          >
+            {business.name} runs 90,000+ sq ft across two US Customs Bonded
+            (CBP Class 3) and CBP-designated General Order facilities in the
+            Charleston metro. The primary building is the{" "}
+            <Link href={ladsonLocation.path} style={linkStyle}>
+              {ladsonLocation.query}
+            </Link>
+            , {ladsonLocation.sqft} sq ft at {ladsonLocation.street},{" "}
+            {ladsonLocation.city}, {ladsonLocation.state}. The secondary
+            building is the{" "}
+            <Link href={hanahanLocation.path} style={linkStyle}>
+              {hanahanLocation.query}
+            </Link>
+            , {hanahanLocation.sqft} sq ft at {hanahanLocation.street},{" "}
+            {hanahanLocation.city}, {hanahanLocation.state}. Both sit minutes
+            from the SC Ports Authority terminals: Wando Welch, North
+            Charleston Terminal, and Hugh K. Leatherman.
+          </p>
+          <p
+            style={{
+              fontFamily: fonts.body,
+              fontSize: 17,
+              lineHeight: 1.65,
+              color: colors.steel,
+              marginTop: 14,
+              maxWidth: 760,
+            }}
+          >
+            Importers use the{" "}
+            <Link href={threePlPath} style={linkStyle}>
+              3PL warehouse in Charleston, SC
+            </Link>{" "}
+            for the floor work after the container lands. That includes{" "}
+            <Link href="/services/bonded-storage" style={linkStyle}>
+              US Customs bonded storage
+            </Link>{" "}
+            and{" "}
+            <Link href="/services/general-order" style={linkStyle}>
+              General Order (GO) storage
+            </Link>
+            , plus{" "}
+            <Link href="/services/cross-dock" style={linkStyle}>
+              cross docking
+            </Link>
+            ,{" "}
+            <Link href={transloadServicePath} style={linkStyle}>
+              container transloading
+            </Link>
+            , and{" "}
+            <Link href="/services/deconsolidation" style={linkStyle}>
+              container deconsolidation
+            </Link>
+            .{" "}
+            <Link href="/services/fba-prep" style={linkStyle}>
+              Amazon FBA prep
+            </Link>{" "}
+            runs from the same dock. The{" "}
+            <Link href={guidesPath} style={linkStyle}>
+              importer guides
+            </Link>{" "}
+            walk through those services in plain language.
+          </p>
         </div>
       </section>
 

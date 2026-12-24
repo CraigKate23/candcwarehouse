@@ -34,8 +34,10 @@ const PATH = warehouseSpaceGuidePath;
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "https://www.candcwarehouse.com";
 
-const TITLE =
-  "Warehouse Space in Ladson & Hanahan, SC: Leasing vs. a 3PL Warehouse";
+// 53 characters. `absolute` keeps the layout template from appending
+// a second brand suffix. Keywords stay on Ladson, Hanahan, warehouse
+// space, lease vs. 3PL.
+const TITLE = "Ladson & Hanahan Warehouse Space: Lease vs. 3PL | C&C";
 const DESCRIPTION =
   "Leasing vs. a 3PL for warehouse space in Ladson and Hanahan, SC, near the Port of Charleston. Operating floors, not space for lease.";
 const H1 =
