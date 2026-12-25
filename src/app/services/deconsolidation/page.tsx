@@ -28,10 +28,9 @@ import {
 } from "../../components/service-blocks";
 
 const PATH = "/services/deconsolidation";
-// 64 characters. The query phrase leads, then Port of Charleston.
+// 52 characters. The query phrase leads, then Port, then "| C&C".
 // `absolute` keeps the layout template from appending the business name.
-const TITLE =
-  "Container Deconsolidation in Charleston, SC | Port of Charleston";
+const TITLE = "Container Deconsolidation Charleston SC | Port | C&C";
 // 151 characters.
 const DESCRIPTION =
   "Container Deconsolidation in Charleston, SC near the Port of Charleston. Split one ocean container by customer, store, or region in Ladson and Hanahan.";
