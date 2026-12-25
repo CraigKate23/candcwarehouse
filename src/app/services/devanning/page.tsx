@@ -42,10 +42,9 @@ const placeholder = {
 // detail, and FAQ. Devanning is one of the things C&C is best known for —
 // piece-count audits and damage documentation on hand-unloaded containers.
 
-// Absolute title so the layout template does not append another brand
-// suffix. The three query phrases lead: container devanning, Charleston, SC,
-// and the Port of Charleston.
-const TITLE = "Container Devanning in Charleston, SC | Port of Charleston";
+// 50 characters. Absolute title so the layout template does not append
+// another brand suffix. The query phrases lead, then "| C&C".
+const TITLE = "Container Devanning in Charleston, SC | Port | C&C";
 const DESCRIPTION =
   "Container devanning in Charleston, SC near the Port of Charleston. Piece-count audit, signed tally, and bonded-floor unload at C&C Warehouse.";
 
