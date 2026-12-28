@@ -10,13 +10,23 @@ import {
   cardStyle,
   colors,
   container,
+  crossDockGuidePath,
   eyebrow,
+  fbaGuidePath,
   fonts,
+  guidesPath,
   hanahanLocation,
   ladsonLocation,
   terminalsGuidePath,
   threePlPath,
+  transloadServicePath,
+  warehouseSpaceGuidePath,
 } from "../components/styles";
+
+const linkStyle = {
+  color: colors.accent,
+  textDecoration: "underline",
+} as const;
 
 const PATH = "/facility";
 const SITE_URL =
@@ -527,6 +537,141 @@ export default function FacilityPage() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* How importers and brokers use the two docks */}
+      <section style={{ padding: "80px 0" }}>
+        <div style={container}>
+          <div style={eyebrow}>How the docks are used</div>
+          <h2
+            style={{
+              fontFamily: fonts.heading,
+              fontSize: "clamp(26px, 3.2vw, 36px)",
+              fontWeight: 700,
+              marginTop: 10,
+              maxWidth: 760,
+            }}
+          >
+            From the three port terminals to the Ladson and Hanahan floors.
+          </h2>
+          <p
+            style={{
+              fontFamily: fonts.body,
+              fontSize: 17,
+              lineHeight: 1.65,
+              color: colors.steel,
+              marginTop: 18,
+              maxWidth: 760,
+            }}
+          >
+            Importers, freight forwarders, and customs brokers use both docks
+            for cargo coming off Wando Welch, North Charleston Terminal, and
+            Hugh K. Leatherman. The primary building is the{" "}
+            {ladsonLocation.sqft} sq ft Ladson facility. The secondary
+            building is the {hanahanLocation.sqft} sq ft Hanahan facility,
+            closer to the port terminals — the shortest drayage runs in our
+            network.{" "}
+            <Link href="/services/drayage" style={linkStyle}>
+              Port of Charleston drayage
+            </Link>{" "}
+            is the inbound leg from those three SC Ports Authority terminals
+            into either building. Both sit within 25 miles of all three ocean
+            terminals.
+          </p>
+          <p
+            style={{
+              fontFamily: fonts.body,
+              fontSize: 17,
+              lineHeight: 1.65,
+              color: colors.steel,
+              marginTop: 14,
+              maxWidth: 760,
+            }}
+          >
+            Fast-turn port work stays on the dock.{" "}
+            <Link href="/services/cross-dock" style={linkStyle}>
+              Cross docking in Charleston, SC
+            </Link>{" "}
+            is freight in on one dock, sorted, and tendered back out without
+            being put away into rack storage.{" "}
+            <Link href={transloadServicePath} style={linkStyle}>
+              Transloading near the Port of Charleston
+            </Link>{" "}
+            is the port-direct version: the container comes off the chassis,
+            is devanned on the dock, and the freight moves straight to
+            outbound staging.{" "}
+            <Link href="/services/deconsolidation" style={linkStyle}>
+              Container deconsolidation in Charleston, SC
+            </Link>{" "}
+            splits one inbound container or trailer into outbound shipments
+            by customer, store, or region.{" "}
+            <Link href="/services/overweight-reworking" style={linkStyle}>
+              Overweight container reworking
+            </Link>{" "}
+            splits, re-palletizes, and redistributes cargo into highway-legal
+            loads after drayage. Peak throughput across both locations is 30
+            containers/day.
+          </p>
+          <p
+            style={{
+              fontFamily: fonts.body,
+              fontSize: 17,
+              lineHeight: 1.65,
+              color: colors.steel,
+              marginTop: 14,
+              maxWidth: 760,
+            }}
+          >
+            Ongoing 3PL storage is the other path. Together the two buildings
+            are the{" "}
+            <Link href={threePlPath} style={linkStyle}>
+              3PL warehousing in Charleston, SC
+            </Link>
+            , with 90,000+ sq ft and 3,000+ racked pallet positions.{" "}
+            <Link href="/services/bonded-storage" style={linkStyle}>
+              CBP Class 3 bonded storage
+            </Link>{" "}
+            holds imported cargo on bond until it is entered for consumption.{" "}
+            <Link href="/services/general-order" style={linkStyle}>
+              General Order storage
+            </Link>{" "}
+            receives, holds, and manages the release of unclaimed freight.{" "}
+            <Link href="/services/fba-prep" style={linkStyle}>
+              Amazon FBA prep in Charleston, SC
+            </Link>{" "}
+            — inspection, FNSKU labeling, polybagging, and forwarding — runs
+            from the same dock. Inventory moves between both buildings as
+            needed. Same WMS, same crew, same phone number.
+          </p>
+          <p
+            style={{
+              fontFamily: fonts.body,
+              fontSize: 17,
+              lineHeight: 1.65,
+              color: colors.steel,
+              marginTop: 14,
+              maxWidth: 760,
+            }}
+          >
+            The{" "}
+            <Link href={warehouseSpaceGuidePath} style={linkStyle}>
+              Ladson &amp; Hanahan warehouse space guide
+            </Link>{" "}
+            compares leasing with using a public or 3PL warehouse. The{" "}
+            <Link href={crossDockGuidePath} style={linkStyle}>
+              Port of Charleston cross docking guide
+            </Link>{" "}
+            and the{" "}
+            <Link href={fbaGuidePath} style={linkStyle}>
+              Port of Charleston to Amazon FBA guide
+            </Link>{" "}
+            walk those two paths in plain language. The rest of the{" "}
+            <Link href={guidesPath} style={linkStyle}>
+              Port of Charleston importer guides
+            </Link>{" "}
+            cover the related terminal and warehouse topics.
+          </p>
         </div>
       </section>
 
