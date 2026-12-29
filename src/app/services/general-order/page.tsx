@@ -8,6 +8,7 @@ import {
   goGuidePath,
   hanahanLocation,
   ladsonLocation,
+  threePlPath,
 } from "../../components/styles";
 import {
   CardGrid,
@@ -110,7 +111,15 @@ export default function GeneralOrderPage() {
             can move it to a GO warehouse. We receive it, hold it, and work
             with the carrier, the broker, and CBP until it is released or
             disposed of the way CBP directs. Family-run since{" "}
-            {business.foundedYear}. This is separate from{" "}
+            {business.foundedYear}. General Order is one of the ten services
+            on the{" "}
+            <Link
+              href={threePlPath}
+              style={{ color: colors.accent, textDecoration: "underline" }}
+            >
+              third-party logistics in Charleston
+            </Link>
+            . This is separate from{" "}
             <Link
               href="/services/bonded-storage"
               style={{ color: colors.accent, textDecoration: "underline" }}

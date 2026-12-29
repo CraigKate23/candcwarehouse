@@ -9,6 +9,7 @@ import {
   container,
   eyebrow,
   fonts,
+  threePlPath,
 } from "../components/styles";
 import { JsonLd } from "../components/service-blocks";
 
@@ -286,6 +287,14 @@ export default function ContactPage() {
                 style={{ color: colors.accent, textDecoration: "underline" }}
               >
                 facility page
+              </Link>
+              . The ten services at both buildings, from the terminals
+              through to the order, are the{" "}
+              <Link
+                href={threePlPath}
+                style={{ color: colors.accent, textDecoration: "underline" }}
+              >
+                3PL warehouse in Charleston, SC
               </Link>
               .
             </p>

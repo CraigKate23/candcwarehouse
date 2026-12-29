@@ -15,6 +15,7 @@ import {
   fonts,
   hanahanLocation,
   ladsonLocation,
+  threePlPath,
 } from "../../components/styles";
 
 // Marker style for facts Greg still needs to confirm. Mirrors the
@@ -306,7 +307,12 @@ export default function BondedStoragePage() {
             Class 3 bonded warehouse — the importer&rsquo;s private bonded
             classification — family-run since {business.foundedYear}. Bonded
             storage runs at the <LadsonLink>{ladsonLocation.query}</LadsonLink>{" "}
-            and the <HanahanLink>{hanahanLocation.query}</HanahanLink>.
+            and the <HanahanLink>{hanahanLocation.query}</HanahanLink>. Bonded
+            storage is one of the ten services on the{" "}
+            <Link href={threePlPath} style={linkStyle}>
+              3PL warehouse in Charleston, SC
+            </Link>
+            .
           </p>
           <p
             style={{
