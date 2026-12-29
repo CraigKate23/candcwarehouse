@@ -2,7 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { HanahanLink } from "../../components/HanahanLink";
 import { LadsonLink } from "../../components/LadsonLink";
-import { business, colors, hanahanLocation, ladsonLocation } from "../../components/styles";
+import {
+  business,
+  colors,
+  hanahanLocation,
+  ladsonLocation,
+  threePlPath,
+} from "../../components/styles";
 import {
   CardGrid,
   FactStrip,
@@ -108,7 +114,14 @@ export default function WmsPage() {
             . The floor behind that portal is the{" "}
             <LadsonLink>{ladsonLocation.query}</LadsonLink> and the{" "}
             <HanahanLink>{hanahanLocation.query}</HanahanLink> — 3,000+ racked positions — minutes from the
-            Port of Charleston.
+            Port of Charleston. Those counts sit on the{" "}
+            <Link
+              href={threePlPath}
+              style={{ color: colors.accent, textDecoration: "underline" }}
+            >
+              third-party logistics in Charleston
+            </Link>
+            .
           </>
         }
       />

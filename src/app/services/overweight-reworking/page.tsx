@@ -13,6 +13,7 @@ import {
   fonts,
   hanahanLocation,
   ladsonLocation,
+  threePlPath,
 } from "../../components/styles";
 
 // Marker style for facts Greg still needs to confirm. Mirrors the
@@ -409,6 +410,14 @@ export default function OverweightReworkingPage() {
             {business.foundedYear}. The dock is our{" "}
             <LadsonLink>{ladsonLocation.query}</LadsonLink>. A load can also
             be handled at the <HanahanLink>{hanahanLocation.query}</HanahanLink>.
+            Overweight reworking is one of the ten services on the{" "}
+            <Link
+              href={threePlPath}
+              style={{ color: colors.accent, textDecoration: "underline" }}
+            >
+              3PL warehouse in Charleston, SC
+            </Link>
+            .
           </p>
 
           <div

@@ -14,6 +14,7 @@ import {
   crossDockGuidePath,
   ladsonLocation,
   terminalsGuidePath,
+  threePlPath,
 } from "../../components/styles";
 import {
   CardGrid,
@@ -213,7 +214,12 @@ export default function DeconsolidationPage() {
             split. We receive the container at the{" "}
             <LadsonLink>{ladsonLocation.query}</LadsonLink> or the{" "}
             <HanahanLink>{hanahanLocation.query}</HanahanLink> and tender
-            separate outbound shipments. Floor-loaded boxes start with a
+            separate outbound shipments. Deconsolidation is one of the ten
+            services on the{" "}
+            <Link href={threePlPath} style={linkStyle}>
+              3PL warehouse in Charleston, SC
+            </Link>
+            . Floor-loaded boxes start with a
             piece-count unload —{" "}
             <Link href="/services/devanning" style={linkStyle}>
               container devanning in Charleston

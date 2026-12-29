@@ -16,6 +16,7 @@ import {
   terminalsGuidePath,
   transloadGuidePath,
   crossDockGuidePath,
+  threePlPath,
 } from "../../components/styles";
 
 // Marker style for facts Greg still needs to confirm. Mirrors the
@@ -427,7 +428,15 @@ export default function DrayagePage() {
             <LadsonLink>Ladson, SC warehouse</LadsonLink> and the{" "}
             <HanahanLink>Hanahan, SC warehouse</HanahanLink>. In-bond capable, heavy-haul
             chassis on call, same crew unloads at the dock — since{" "}
-            {business.foundedYear}.
+            {business.foundedYear}. After the container is on the dock, the
+            rest of the floor work is the{" "}
+            <Link
+              href={threePlPath}
+              style={{ color: colors.accent, textDecoration: "underline" }}
+            >
+              third-party logistics warehouse in Charleston, SC
+            </Link>
+            .
           </p>
           <p
             style={{

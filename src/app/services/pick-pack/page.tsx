@@ -2,7 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { HanahanLink } from "../../components/HanahanLink";
 import { LadsonLink } from "../../components/LadsonLink";
-import { business, colors, hanahanLocation, ladsonLocation } from "../../components/styles";
+import {
+  business,
+  colors,
+  hanahanLocation,
+  ladsonLocation,
+  threePlPath,
+} from "../../components/styles";
 import {
   CardGrid,
   FactStrip,
@@ -114,7 +120,15 @@ export default function PickPackPage() {
             >
               FBA prep
             </Link>
-            , not this service.
+            , not this service. Pick and pack is one of the ten services on
+            the{" "}
+            <Link
+              href={threePlPath}
+              style={{ color: colors.accent, textDecoration: "underline" }}
+            >
+              3PL warehouse in Charleston, SC
+            </Link>
+            .
           </>
         }
       />
