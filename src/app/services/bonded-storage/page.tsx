@@ -336,7 +336,13 @@ export default function BondedStoragePage() {
             <Link href="/services/devanning" style={linkStyle}>
               container devanning
             </Link>{" "}
-            unloads a bonded container into bonded inventory. A plain-language
+            unloads a bonded container into bonded inventory. When that
+            bonded inbound is headed to another bonded facility, or for
+            re-export, the freight can cross the dock under bond at the{" "}
+            <Link href="/services/transloading" style={linkStyle}>
+              transloading warehouse near the Port of Charleston
+            </Link>
+            . A plain-language
             walkthrough is{" "}
             <Link href={bondedGuidePath} style={linkStyle}>
               how bonded warehouses work at the Port of Charleston

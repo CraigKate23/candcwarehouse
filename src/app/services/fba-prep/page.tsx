@@ -534,6 +534,10 @@ export default function FbaPrepPage() {
                 <Link href="/services/cross-dock" style={linkStyle}>
                   cross docking in Charleston, SC
                 </Link>
+                . The port-direct version of that handoff is the{" "}
+                <Link href="/services/transloading" style={linkStyle}>
+                  transloading warehouse near the Port of Charleston
+                </Link>
                 . It is booked as different work from this prep line, and both
                 can run in the same building.
               </>

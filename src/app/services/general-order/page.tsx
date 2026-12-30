@@ -226,7 +226,22 @@ export default function GeneralOrderPage() {
           },
           {
             label: "Release",
-            body: "To the importer once duty and charges are paid, or into devanning, bonded storage, or cross-dock on our floor if that is the next move.",
+            body: (
+              <>
+                To the importer once duty and charges are paid, or into
+                devanning, bonded storage, or cross-dock on our floor if
+                that is the next move. When the released freight is
+                piece-counted and sent straight to outbound staging, that
+                handoff is the{" "}
+                <Link
+                  href="/services/transloading"
+                  style={{ color: colors.accent, textDecoration: "underline" }}
+                >
+                  transloading warehouse near the Port of Charleston
+                </Link>
+                .
+              </>
+            ),
           },
           {
             label: "Sale or destruction",

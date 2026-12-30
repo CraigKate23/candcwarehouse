@@ -519,6 +519,11 @@ export default function GeneralOrderCargoGuidePage() {
             <Link href="/services/cross-dock" style={linkStyle}>
               cross-dock
             </Link>
+            . When that next move is a container off the chassis and
+            straight to outbound staging, the service page is the{" "}
+            <Link href="/services/transloading" style={linkStyle}>
+              transloading warehouse near the Port of Charleston
+            </Link>
             .
           </p>
           <p style={ledeStyle}>
