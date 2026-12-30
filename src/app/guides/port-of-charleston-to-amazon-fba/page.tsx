@@ -521,7 +521,13 @@ export default function PortOfCharlestonToAmazonFbaPage() {
             That package is sent the same day the container is unloaded.
             An unload video is available on request. Cargo is then staged
             to rack, cross-docked to the outbound carrier, or palletized
-            per the SOP.
+            per the SOP. When the freight moves straight to outbound
+            staging with no put-away, that handoff is the{" "}
+            <Link href="/services/transloading" style={linkStyle}>
+              transloading warehouse near the Port of Charleston
+            </Link>
+            . Freight headed to Amazon is a different next step: sellable
+            units are prepped and forwarded from that facility.
           </p>
           <p style={ledeStyle}>
             How long the unload takes depends on how the container was

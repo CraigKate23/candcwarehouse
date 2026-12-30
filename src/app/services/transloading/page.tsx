@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { HanahanLink } from "../../components/HanahanLink";
 import { LadsonLink } from "../../components/LadsonLink";
 import { areaServed } from "../../components/structured-data";
@@ -10,6 +11,8 @@ import {
   container,
   eyebrow,
   fonts,
+  fbaGuidePath,
+  goGuidePath,
   hanahanLocation,
   ladsonLocation,
   terminalsGuidePath,
@@ -33,18 +36,20 @@ import {
 // Facts on this page are restated from pages already on the site:
 // /services/cross-dock, /guides/transloading-port-of-charleston,
 // /services/devanning, /services/drayage, /services/deconsolidation,
-// /services/bonded-storage, /facility, /faq, and the location pages.
-// No rate, fee, turn time, capacity, certification, or customer is added.
+// /services/bonded-storage, /services/general-order,
+// /services/overweight-reworking, /services/fba-prep, /facility, /faq,
+// and the location pages. No rate, fee, turn time, capacity,
+// certification, or customer is added.
 
 const PATH = transloadServicePath;
-// 60 characters. The phrase leads, then the "| C&C" suffix used on the
+// 51 characters. The phrase leads, then the "| C&C" suffix used on the
 // other service pages. `absolute` keeps the layout template from
 // appending the full business name.
-const TITLE = "Transloading Warehouse near the Port of Charleston, SC | C&C";
-// 134 characters. Ladson and Hanahan are the two buildings already
+const TITLE = "Transloading Warehouse, Port of Charleston SC | C&C";
+// 142 characters. Ladson and Hanahan are the two buildings already
 // named on the location pages.
 const DESCRIPTION =
-  "Transloading warehouse near the Port of Charleston, SC, in Ladson and Hanahan. Off the chassis, devanned on the dock, staged outbound.";
+  "Transloading warehouse, Port of Charleston SC. Ladson and Hanahan floors. Off the chassis, devanned on the dock, straight to outbound staging.";
 
 const linkStyle = {
   color: colors.accent,
@@ -67,7 +72,7 @@ export const metadata: Metadata = {
         url: "/images/og-default.jpg",
         width: 1200,
         height: 630,
-        alt: "C&C Warehouse — transloading warehouse near the Port of Charleston, SC, in Ladson and Hanahan",
+        alt: "C&C Warehouse — transloading warehouse, Port of Charleston SC, in Ladson and Hanahan",
       },
     ],
   },
@@ -118,7 +123,7 @@ const BOND_ANSWER = `Yes, when the inbound is in bond and the outbound is also a
 const TURN_ANSWER =
   "Same-day when the inbound and outbound windows align. If the outbound carrier does not pull until the following day, the freight is staged on the floor, not in the rack, and tendered at the booked appointment. Peak throughput across both locations is 30 containers/day. Devanning, reworking, and cross-dock are scaled by product mix.";
 
-const QUOTE_ANSWER = `This page does not publish a rate. A quote starts from the routing guide, the inbound shape, and the outbound destinations. If a retailer has a compliance manual, share it before the first load. The drayage page asks for the booking, the vessel ETA, and the destination. The devanning page asks for the bill of lading and the ETA. If one container has to leave as separate shipments, the deconsolidation page asks for a master bill of lading, a manifest that shows which cartons or pallets belong to which destination, and any routing rules — by store, by DC, or by customer. Call ${business.phoneDisplay}, email ${business.email}, or use the quote form. Hours published on the site are ${businessHours.display}.`;
+const QUOTE_ANSWER = `This page does not publish a rate. A quote starts from the routing guide, the inbound shape, and the outbound destinations. If a retailer has a compliance manual, share it before the first load. The drayage page asks for the booking, the vessel ETA, and the destination. The devanning page asks for the bill of lading and the ETA. If one container has to leave as separate shipments, the deconsolidation page asks for a master bill of lading, a manifest that shows which cartons or pallets belong to which destination, and any routing rules — by store, by DC, or by customer. Call ${business.phoneDisplay}, email ${business.email}, or use the quote form. Hours published on the site are ${businessHours.display}`;
 
 const EMPTY_ANSWER =
   "After the container is unloaded — whether that is a same-day devan, a bonded receipt, or freight staged for a later pull — the empty is returned and the chassis is split back to the originating terminal.";
@@ -128,6 +133,17 @@ const RACK_ANSWER =
 
 const PIECE_ANSWER =
   "Devanning, sometimes called stripping or destuffing, is the hand-unload of an ocean container at the warehouse rather than at the port terminal, with a piece-count audit against the bill of lading. The seal number is recorded against the bill of lading before the seal is broken. When the freight moves straight to outbound staging, with no put-away, that handoff is the transload.";
+
+const WHEN_ANSWER =
+  "Transload when the outbound destinations are already known and the freight should not be put away. The ocean container comes off the chassis, is hand-unloaded on the dock with a piece-count against the bill of lading, and the freight moves straight to outbound staging. There is no put-away, no rack pull, and no second touch. Devan-and-store is the other path after that same piece-count: cargo can be staged to a rack. Combined racked pallet positions across both facilities are 3,000+, plus floor-load capacity for oversized cargo. That rack is for freight that is put away. Bonded storage is a voluntary hold on that floor: the importer or broker elects to place cargo on bond, and duty is not owed until the goods are entered for consumption. Cross-dock is the speed pattern for freight that comes in one side and goes out the other, often the same day, with little or no dwell. Transloading is that pattern when the inbound is an ocean container taken off the chassis at the dock. If the outbound carrier does not pull until the following day, transload freight is staged on the floor, not in the rack, and tendered at the booked appointment.";
+
+const SEND_ANSWER = `This page does not publish a rate. Send the routing guide, the inbound shape, and the outbound destinations. The dock plan is quoted from those. If a retailer has a compliance manual, share it before the first load. For the inbound move, the drayage page asks for the booking, the vessel ETA, and the destination. The devanning page asks for the bill of lading and the ETA. If one container has to leave as separate shipments, send a master bill of lading, a manifest that shows which cartons or pallets belong to which destination, and any routing rules — by store, by DC, or by customer. Call ${business.phoneDisplay}, email ${business.email}, or use the quote form. Hours published on the site are ${businessHours.display}`;
+
+const PAIR_ANSWER =
+  "Drayage is the inbound leg from Wando Welch, North Charleston Terminal, and Hugh K. Leatherman. The same crew that drayed the container can hand it straight to the unload. An in-bond inbound headed to another bonded facility, or for re-export, can cross the dock without breaking the bond. A Class 3 warehouse can take an in-bond container off the terminal onto the bonded floor without breaking the bond. General Order is the involuntary hold when freight goes unclaimed past the 15-day window. After CBP authorizes release, the freight can go to the importer, to a truck, or into another service on the floor such as devanning or cross-dock. Transloading is the port-direct version of that cross-dock. An overweight ocean container is too heavy to move legally on US highways as one load, so it is hand-unloaded, re-palletized, and redistributed across outbound loads that each comply with the federal limits of 80,000 lb gross and 34,000 lb tandem, weighed on a certified scale. Deconsolidation is the split: one master bill becomes several outbound shipments, each on its own house BOL. A load can be split and then cross-docked. Amazon FBA prep is inspection, FNSKU labeling, polybagging, and forwarding to Amazon's network. That work is booked as different work from a transload. The container path for FBA is devan and prep in one facility. Both can run in the same building.";
+
+const GO_ANSWER =
+  "General Order is not a transload. It is the involuntary hold when freight goes unclaimed past the 15-day window at the port. C&C is a CBP-designated General Order facility in Ladson and Hanahan. After the entry is filed and duties and warehouse charges are settled, CBP authorizes release. The freight can then go to the importer, to a truck, or into another service on the floor such as devanning or cross-dock. When the next move is a container taken off the chassis, piece-counted, and sent straight to outbound staging, that handoff is the transload.";
 
 const FAQ: { q: string; a: string }[] = [
   {
@@ -182,6 +198,22 @@ const FAQ: { q: string; a: string }[] = [
     q: "Do you publish a transload rate?",
     a: QUOTE_ANSWER,
   },
+  {
+    q: "When should I transload instead of devanning and storing?",
+    a: WHEN_ANSWER,
+  },
+  {
+    q: "What should I send for a transload quote at the Port of Charleston?",
+    a: SEND_ANSWER,
+  },
+  {
+    q: "How does a transload pair with bonded storage, General Order, overweight reworking, deconsolidation, and FBA prep?",
+    a: PAIR_ANSWER,
+  },
+  {
+    q: "Can freight released from General Order be transloaded?",
+    a: GO_ANSWER,
+  },
 ];
 
 const serviceJsonLd = {
@@ -189,10 +221,11 @@ const serviceJsonLd = {
   "@type": "Service",
   "@id": `https://www.candcwarehouse.com${PATH}#service`,
   serviceType: "Container Transloading",
-  name: "Transloading Warehouse near the Port of Charleston, SC",
+  name: "Transloading Warehouse, Port of Charleston SC",
   alternateName: [
     "Charleston transload",
     "Container transloading in Charleston",
+    "Transloading warehouse, Port of Charleston SC",
     "Transloading warehouse near the Port of Charleston, SC",
   ],
   description: DESCRIPTION,
@@ -218,11 +251,11 @@ export default function TransloadingPage() {
       <ServiceHero
         crumb="Transloading"
         eyebrowText="Ladson and Hanahan, SC"
-        title="Transloading Warehouse near the Port of Charleston, SC"
+        title="Transloading Warehouse, Port of Charleston SC"
         slogan="Off the chassis, devanned on the dock, straight to outbound staging."
         lede={
           <>
-            The transloading warehouse near the Port of Charleston, SC is
+            The transloading warehouse, Port of Charleston SC, is
             the{" "}
             <LadsonLink>{ladsonLocation.query}</LadsonLink> and the{" "}
             <HanahanLink>{hanahanLocation.query}</HanahanLink>. Container
@@ -355,7 +388,7 @@ export default function TransloadingPage() {
             Authority ocean terminals. A longer walkthrough of the handoff
             is{" "}
             <Link href={transloadGuidePath} style={linkStyle}>
-              what transloading is at the Port of Charleston
+              how transloading works at the Port of Charleston
             </Link>
             .
           </p>
@@ -502,8 +535,334 @@ export default function TransloadingPage() {
         ]}
       />
 
+      <section
+        id="when-to-transload"
+        style={{
+          padding: "56px 0",
+          borderTop: `1px solid ${colors.line}`,
+        }}
+      >
+        <div style={container}>
+          <div style={eyebrow}>Which path fits the load</div>
+          <h2
+            style={{
+              fontFamily: fonts.heading,
+              fontSize: "clamp(26px, 3vw, 34px)",
+              fontWeight: 700,
+              marginTop: 10,
+              maxWidth: 760,
+            }}
+          >
+            Transload, devan-and-store, or cross-dock.
+          </h2>
+          <p
+            style={{
+              fontFamily: fonts.body,
+              fontSize: 16.5,
+              lineHeight: 1.65,
+              color: colors.steel,
+              marginTop: 14,
+              maxWidth: 760,
+            }}
+          >
+            The same dock in Ladson or Hanahan can run three different
+            dispositions after a container lands. The choice is about
+            whether the outbound is already known, and whether the freight
+            should sit. The transloading warehouse, Port of Charleston SC,
+            is the path when the inbound is an ocean container and the
+            freight is staged to leave. A longer walkthrough of that
+            handoff is{" "}
+            <Link href={transloadGuidePath} style={linkStyle}>
+              how transloading works at the Port of Charleston
+            </Link>
+            .
+          </p>
+          <div
+            style={{
+              marginTop: 28,
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
+              gap: 18,
+            }}
+          >
+            <ChoiceCard
+              title="Transload"
+              body={
+                <>
+                  Use this when the destinations are already named and the
+                  freight should not be put away. The container comes off
+                  the chassis and is unloaded with{" "}
+                  <Link href="/services/devanning" style={linkStyle}>
+                    container devanning in Charleston
+                  </Link>
+                  . The freight then moves straight to outbound staging.
+                  There is no rack pull and no second touch. Same-day when
+                  the inbound and outbound windows align. If the outbound
+                  carrier does not pull until the following day, the
+                  freight waits on the floor, not in the rack, until the
+                  booked appointment.
+                </>
+              }
+            />
+            <ChoiceCard
+              title="Devan and store"
+              body={
+                <>
+                  Use this when the count matters and the freight is not
+                  ready to leave. After the piece-count against the bill
+                  of lading, cargo can be staged to a rack, sent to an
+                  outbound carrier, or palletized per the SOP. Combined
+                  racked pallet positions across both facilities are
+                  3,000+, plus floor-load capacity for oversized cargo.
+                  That rack is for freight that is put away.{" "}
+                  <Link href="/services/bonded-storage" style={linkStyle}>
+                    Bonded storage
+                  </Link>{" "}
+                  is a voluntary hold on that floor: the importer or
+                  broker elects it, and duty is not owed until the goods
+                  are entered for consumption. Receive, putaway, pick,
+                  and ship are tracked in the{" "}
+                  <Link href="/services/wms" style={linkStyle}>
+                    warehouse management system
+                  </Link>
+                  .
+                </>
+              }
+            />
+            <ChoiceCard
+              title="Cross-dock"
+              body={
+                <>
+                  Use this when transit time matters more than storage
+                  cost, including when the inbound is not a container.
+                  Freight comes in one side and goes out the other, often
+                  the same day, with little or no dwell. The{" "}
+                  <Link href="/services/cross-dock" style={linkStyle}>
+                    cross docking in Charleston, SC
+                  </Link>{" "}
+                  page names retailer compliance windows, DC bypass, and
+                  time-defined consolidations. Those consolidations can
+                  combine LCL, less-than-truckload, parcel, and container
+                  loads. Transloading is that same handoff when the
+                  inbound is a container taken off the chassis. The
+                  importer walkthrough is the{" "}
+                  <Link href={crossDockGuidePath} style={linkStyle}>
+                    Port of Charleston cross docking
+                  </Link>{" "}
+                  guide.
+                </>
+              }
+            />
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="quote-documents"
+        style={{
+          padding: "56px 0",
+          background: colors.paperDeep,
+          borderTop: `1px solid ${colors.line}`,
+          borderBottom: `1px solid ${colors.line}`,
+        }}
+      >
+        <div style={container}>
+          <div style={eyebrow}>What to send</div>
+          <h2
+            style={{
+              fontFamily: fonts.heading,
+              fontSize: "clamp(26px, 3vw, 34px)",
+              fontWeight: 700,
+              marginTop: 10,
+              maxWidth: 760,
+            }}
+          >
+            A quote starts from the routing guide, the inbound shape, and
+            the outbound destinations.
+          </h2>
+          <p
+            style={{
+              fontFamily: fonts.body,
+              fontSize: 16.5,
+              lineHeight: 1.65,
+              color: colors.steel,
+              marginTop: 14,
+              maxWidth: 760,
+            }}
+          >
+            This page does not publish a rate. The dock plan is quoted
+            from the routing guide, the inbound shape, and the outbound
+            destinations. If a retailer has a compliance manual, share it
+            before the first load. Labeling on a cross-dock can follow
+            that routing guide: UCC-128 / GS1-128 case labels, pallet
+            placards, an ASN (EDI 856) at tender, and BOLs in the format
+            the carrier and the receiver expect. A transload uses that
+            same dock sequence with the container as the inbound.
+          </p>
+          <p
+            style={{
+              fontFamily: fonts.body,
+              fontSize: 16.5,
+              lineHeight: 1.65,
+              color: colors.steel,
+              marginTop: 14,
+              maxWidth: 760,
+            }}
+          >
+            For the inbound move, the{" "}
+            <Link href="/services/drayage" style={linkStyle}>
+              drayage
+            </Link>{" "}
+            page asks for the booking, the vessel ETA, and the
+            destination. The{" "}
+            <Link href="/services/devanning" style={linkStyle}>
+              devanning
+            </Link>{" "}
+            page asks for the bill of lading and the ETA. If one
+            container has to leave as separate shipments, the{" "}
+            <Link href="/services/deconsolidation" style={linkStyle}>
+              deconsolidation
+            </Link>{" "}
+            page asks for a master bill of lading, a manifest that shows
+            which cartons or pallets belong to which destination, and any
+            routing rules — by store, by DC, or by customer. Call{" "}
+            {business.phoneDisplay}, email {business.email}, or use the{" "}
+            <Link href="/quote" style={linkStyle}>
+              quote form
+            </Link>
+            . Hours published on the site are {businessHours.display}
+          </p>
+        </div>
+      </section>
+
+      <CardGrid
+        eyebrowText="How a transload pairs"
+        title="Drayage, bond, General Order, rework, a split, and FBA prep."
+        items={[
+          {
+            label: "Drayage",
+            body: (
+              <>
+                The inbound leg is{" "}
+                <Link href="/services/drayage" style={linkStyle}>
+                  drayage
+                </Link>{" "}
+                from Wando Welch, North Charleston Terminal, and Hugh K.
+                Leatherman into either building. Once the container is
+                available, the appointment is booked and a chassis is
+                lined up — standard, tri-axle, or heavy-haul — so the box
+                is not left accruing per diem or demurrage. The same crew
+                that drayed the box can hand it straight to the unload.
+                After the unload, the empty is returned and the chassis
+                is split back to the originating terminal.
+              </>
+            ),
+          },
+          {
+            label: "Bonded hold",
+            body: (
+              <>
+                When the inbound is in bond and the outbound is also a
+                bonded move, such as a move to another bonded facility or
+                a re-export, that freight can cross the dock under bond
+                without breaking the status. A Class 3 warehouse can also
+                take an in-bond container off the terminal onto the
+                bonded floor without breaking the bond. The buildings are
+                a CBP Class 3{" "}
+                <Link href="/services/bonded-storage" style={linkStyle}>
+                  bonded warehouse
+                </Link>
+                . Bonded storage itself is the voluntary hold, used when
+                the freight should wait on duty rather than leave.
+              </>
+            ),
+          },
+          {
+            label: "General Order",
+            body: (
+              <>
+                General Order is the involuntary hold when freight goes
+                unclaimed past the 15-day window. The buildings are a
+                CBP-designated{" "}
+                <Link href="/services/general-order" style={linkStyle}>
+                  General Order
+                </Link>{" "}
+                facility. After CBP authorizes release, the freight can
+                go to the importer, to a truck, or into another service
+                on the floor such as devanning or cross-dock. When that
+                next move is straight to outbound staging, it is the
+                transload. The plain-language page is the{" "}
+                <Link href={goGuidePath} style={linkStyle}>
+                  General Order cargo
+                </Link>{" "}
+                guide.
+              </>
+            ),
+          },
+          {
+            label: "Overweight reworking",
+            body: (
+              <>
+                An overweight ocean container is too heavy to move
+                legally on US highways as one load. The inbound dray uses
+                a heavy-haul chassis. At the dock the cargo is
+                hand-unloaded, re-palletized, and redistributed across
+                outbound loads that each comply with 80,000 lb gross and
+                34,000 lb tandem, weighed on a certified scale. That
+                work is{" "}
+                <Link
+                  href="/services/overweight-reworking"
+                  style={linkStyle}
+                >
+                  overweight container reworking
+                </Link>
+                . After those legal-weight loads are built, they can be
+                staged for the outbound carriers.
+              </>
+            ),
+          },
+          {
+            label: "Deconsolidation",
+            body: (
+              <>
+                When one inbound container has to become several house
+                BOLs, that split is{" "}
+                <Link href="/services/deconsolidation" style={linkStyle}>
+                  Port of Charleston deconsolidation
+                </Link>
+                . Floor-loaded freight is devanned and piece-counted
+                first, then sorted to destination. Palletized freight is
+                broken down only as far as the manifest requires. A load
+                can be split and then cross-docked, or it can wait until
+                each destination is ready.
+              </>
+            ),
+          },
+          {
+            label: "FBA prep",
+            body: (
+              <>
+                Amazon FBA prep is inspection, FNSKU labeling,
+                polybagging, and forwarding to Amazon&apos;s network.
+                That work is booked as different work from a transload,
+                and both can run in the same building. The container
+                path for FBA is devan and prep in one facility. See{" "}
+                <Link href="/services/fba-prep" style={linkStyle}>
+                  Amazon FBA prep in Charleston, SC
+                </Link>
+                . The walkthrough from the terminal to Amazon is the{" "}
+                <Link href={fbaGuidePath} style={linkStyle}>
+                  Port of Charleston to Amazon FBA
+                </Link>{" "}
+                guide.
+              </>
+            ),
+          },
+        ]}
+      />
+
       <FaqList
-        title="Questions about the transloading warehouse near the Port of Charleston, SC."
+        title="Questions about the transloading warehouse, Port of Charleston SC."
         items={FAQ}
       />
 
@@ -512,6 +871,47 @@ export default function TransloadingPage() {
         title="Send the routing guide, the inbound shape, and the outbound destinations."
       />
     </>
+  );
+}
+
+function ChoiceCard({
+  title,
+  body,
+}: {
+  title: string;
+  body: ReactNode;
+}) {
+  return (
+    <div
+      style={{
+        background: colors.paper,
+        border: `1px solid ${colors.line}`,
+        borderRadius: 12,
+        padding: 20,
+      }}
+    >
+      <h3
+        style={{
+          fontFamily: fonts.heading,
+          fontSize: 18,
+          fontWeight: 600,
+          margin: 0,
+        }}
+      >
+        {title}
+      </h3>
+      <div
+        style={{
+          fontFamily: fonts.body,
+          fontSize: 15,
+          lineHeight: 1.6,
+          color: colors.steel,
+          marginTop: 8,
+        }}
+      >
+        {body}
+      </div>
+    </div>
   );
 }
 

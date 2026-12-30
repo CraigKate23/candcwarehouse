@@ -109,7 +109,7 @@ const ladsonMiles = buildingMiles(ladsonLocation.drives);
 const hanahanMiles = buildingMiles(hanahanLocation.drives);
 
 const RELATED: { href: string; label: string }[] = [
-  { href: "/services/transloading", label: "Container transloading" },
+  { href: "/services/transloading", label: "Transloading warehouse, Port of Charleston SC" },
   { href: "/services/cross-dock", label: "Cross-dock" },
   { href: crossDockGuidePath, label: "Cross docking at the Port of Charleston" },
   { href: "/services/devanning", label: "Container devanning in Charleston" },
@@ -316,7 +316,7 @@ export default function TransloadingPortOfCharlestonPage() {
             General Order facility. This guide explains how transloading at
             the Port of Charleston works. The service page is{" "}
             <Link href="/services/transloading" style={linkStyle}>
-              container transloading
+              transloading warehouse, Port of Charleston SC
             </Link>
             . This page restates{" "}
             <Link href="/services/cross-dock" style={linkStyle}>
@@ -828,9 +828,9 @@ export default function TransloadingPortOfCharlestonPage() {
           <div style={eyebrow}>Related pages</div>
           <h2 style={h2Style}>The pages this walkthrough is drawn from.</h2>
           <p style={ledeStyle}>
-            The service page is{" "}
+            The service page is the{" "}
             <Link href="/services/transloading" style={linkStyle}>
-              container transloading
+              transloading warehouse, Port of Charleston SC
             </Link>
             . Freight in one side and out the other is{" "}
             <Link href="/services/cross-dock" style={linkStyle}>

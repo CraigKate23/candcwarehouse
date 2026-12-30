@@ -417,6 +417,14 @@ export default function OverweightReworkingPage() {
             >
               3PL warehouse in Charleston, SC
             </Link>
+            . After those legal-weight loads are built, freight that
+            should not be put away can leave from the{" "}
+            <Link
+              href="/services/transloading"
+              style={{ color: colors.accent, textDecoration: "underline" }}
+            >
+              transloading warehouse near the Port of Charleston
+            </Link>
             .
           </p>
 

@@ -182,7 +182,12 @@ export default function LocationsPage() {
             <Link href="/services/cross-dock" style={linkStyle}>
               cross docking in Charleston, SC
             </Link>{" "}
-            at either building. To ask about a load, use the{" "}
+            at either building. The port-direct version of that handoff,
+            off the chassis and straight to outbound staging, is the{" "}
+            <Link href="/services/transloading" style={linkStyle}>
+              transloading warehouse near the Port of Charleston
+            </Link>
+            . To ask about a load, use the{" "}
             <Link href="/quote" style={linkStyle}>
               quote form
             </Link>
