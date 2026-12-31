@@ -12,6 +12,7 @@ import {
   hanahanLocation,
   deconsolidationGuidePath,
   crossDockGuidePath,
+  fbaGuidePath,
   ladsonLocation,
   terminalsGuidePath,
   threePlPath,
@@ -457,7 +458,16 @@ export default function DeconsolidationPage() {
                 <Link href="/services/pick-pack" style={linkStyle}>
                   pick and pack
                 </Link>
-                , not this page.
+                , not this page. Units headed to Amazon are a different
+                job:{" "}
+                <Link href="/services/fba-prep" style={linkStyle}>
+                  Amazon FBA prep in Charleston, SC
+                </Link>
+                . The importer walkthrough is the{" "}
+                <Link href={fbaGuidePath} style={linkStyle}>
+                  Port of Charleston to Amazon FBA
+                </Link>{" "}
+                guide.
               </>
             ),
           },

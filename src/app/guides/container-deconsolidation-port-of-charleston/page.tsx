@@ -11,6 +11,7 @@ import {
   deconsolidationGuidePath,
   devanningGuidePath,
   eyebrow,
+  fbaGuidePath,
   fonts,
   hanahanLocation,
   ladsonLocation,
@@ -95,6 +96,8 @@ const RELATED: { href: string; label: string }[] = [
   { href: "/services/cross-dock", label: "Cross-dock" },
   { href: "/services/transloading", label: "Container transloading" },
   { href: "/services/bonded-storage", label: "Bonded storage" },
+  { href: "/services/fba-prep", label: "Amazon FBA prep in Charleston, SC" },
+  { href: fbaGuidePath, label: "Port of Charleston to Amazon FBA" },
   { href: "/services/drayage", label: "Drayage" },
   { href: locationsPath, label: "Locations" },
   { href: ladsonLocation.path, label: ladsonLocation.query },
@@ -627,7 +630,15 @@ export default function ContainerDeconsolidationGuidePage() {
             <Link href="/services/bonded-storage" style={linkStyle}>
               bonded storage
             </Link>
-            . Both buildings are on the{" "}
+            . Units headed to Amazon after a split are a different job:{" "}
+            <Link href="/services/fba-prep" style={linkStyle}>
+              Amazon FBA prep in Charleston, SC
+            </Link>
+            . The importer walkthrough is the{" "}
+            <Link href={fbaGuidePath} style={linkStyle}>
+              Port of Charleston to Amazon FBA
+            </Link>{" "}
+            guide. Both buildings are on the{" "}
             <Link href={locationsPath} style={linkStyle}>
               locations
             </Link>{" "}

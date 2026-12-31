@@ -12,6 +12,7 @@ import {
   eyebrow,
   fonts,
   hanahanLocation,
+  fbaGuidePath,
   ladsonLocation,
   threePlPath,
 } from "../../components/styles";
@@ -703,6 +704,36 @@ export default function OverweightReworkingPage() {
                   Warehouse legal liability and cargo coverage on stored
                   inventory once it&rsquo;s off the container — limits at{" "}
                   $2,000,000.
+                </>
+              }
+            />
+            <CapCard
+              label="Amazon FBA prep"
+              body={
+                <>
+                  Oversize, heavy, and automotive product is accepted on
+                  the prep line. After the unload, units headed to Amazon
+                  can continue as{" "}
+                  <Link
+                    href="/services/fba-prep"
+                    style={{
+                      color: colors.accent,
+                      textDecoration: "underline",
+                    }}
+                  >
+                    Amazon FBA prep in Charleston, SC
+                  </Link>
+                  . The importer walkthrough is the{" "}
+                  <Link
+                    href={fbaGuidePath}
+                    style={{
+                      color: colors.accent,
+                      textDecoration: "underline",
+                    }}
+                  >
+                    Port of Charleston to Amazon FBA
+                  </Link>{" "}
+                  guide.
                 </>
               }
             />

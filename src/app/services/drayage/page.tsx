@@ -16,6 +16,7 @@ import {
   terminalsGuidePath,
   transloadGuidePath,
   crossDockGuidePath,
+  fbaGuidePath,
   threePlPath,
 } from "../../components/styles";
 
@@ -725,7 +726,22 @@ export default function DrayagePage() {
                   >
                     Port of Charleston deconsolidation
                   </Link>
-                  .
+                  . A container whose units are headed to Amazon can
+                  continue as{" "}
+                  <Link
+                    href="/services/fba-prep"
+                    style={{ color: colors.accent, textDecoration: "underline" }}
+                  >
+                    Amazon FBA prep in Charleston, SC
+                  </Link>
+                  . The importer walkthrough from the terminals is the{" "}
+                  <Link
+                    href={fbaGuidePath}
+                    style={{ color: colors.accent, textDecoration: "underline" }}
+                  >
+                    Port of Charleston to Amazon FBA
+                  </Link>{" "}
+                  guide.
                 </>
               }
             />

@@ -398,6 +398,26 @@ export default function Home() {
               </li>
             ))}
           </ul>
+          <p
+            style={{
+              fontFamily: fonts.body,
+              fontSize: 16,
+              lineHeight: 1.65,
+              color: colors.steel,
+              marginTop: 22,
+              maxWidth: 720,
+            }}
+          >
+            Importers sending units on to Amazon can use{" "}
+            <Link
+              href="/services/fba-prep"
+              style={{ color: colors.accent, textDecoration: "underline" }}
+            >
+              Amazon FBA prep in Charleston, SC
+            </Link>
+            : inspection, FNSKU labeling, polybagging, and forwarding from
+            the same buildings.
+          </p>
         </div>
       </section>
 
