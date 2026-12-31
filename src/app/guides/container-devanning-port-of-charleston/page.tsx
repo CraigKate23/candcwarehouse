@@ -10,6 +10,7 @@ import {
   container,
   devanningGuidePath,
   eyebrow,
+  fbaGuidePath,
   fonts,
   goGuidePath,
   hanahanLocation,
@@ -138,6 +139,8 @@ const RELATED: { href: string; label: string }[] = [
   { href: "/services/transloading", label: "Container transloading" },
   { href: "/services/cross-dock", label: "Cross-dock" },
   { href: "/services/deconsolidation", label: "Container deconsolidation" },
+  { href: "/services/fba-prep", label: "Amazon FBA prep in Charleston, SC" },
+  { href: fbaGuidePath, label: "Port of Charleston to Amazon FBA" },
   { href: "/services/drayage", label: "Drayage" },
   { href: locationsPath, label: "Locations" },
   { href: ladsonLocation.path, label: ladsonLocation.query },
@@ -804,7 +807,16 @@ export default function ContainerDevanningGuidePage() {
             <Link href="/services/cross-dock" style={linkStyle}>
               cross-dock
             </Link>
-            . Both buildings are the{" "}
+            . Sellable units headed to Amazon after the count can continue
+            as{" "}
+            <Link href="/services/fba-prep" style={linkStyle}>
+              Amazon FBA prep in Charleston, SC
+            </Link>
+            . The importer walkthrough is the{" "}
+            <Link href={fbaGuidePath} style={linkStyle}>
+              Port of Charleston to Amazon FBA
+            </Link>{" "}
+            guide. Both buildings are the{" "}
             <Link href={ladsonLocation.path} style={linkStyle}>
               {ladsonLocation.query}
             </Link>{" "}

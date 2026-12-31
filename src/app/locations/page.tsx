@@ -15,6 +15,7 @@ import {
   hanahanLocation,
   ladsonLocation,
   locationsPath,
+  fbaGuidePath,
   terminalsGuidePath,
   threePlPath,
   warehouseSpaceGuidePath,
@@ -187,7 +188,15 @@ export default function LocationsPage() {
             <Link href="/services/transloading" style={linkStyle}>
               transloading warehouse near the Port of Charleston
             </Link>
-            . To ask about a load, use the{" "}
+            . Units headed to Amazon from either building can go through{" "}
+            <Link href="/services/fba-prep" style={linkStyle}>
+              Amazon FBA prep in Charleston, SC
+            </Link>
+            . The importer walkthrough from the terminals is the{" "}
+            <Link href={fbaGuidePath} style={linkStyle}>
+              Port of Charleston to Amazon FBA
+            </Link>{" "}
+            guide. To ask about a load, use the{" "}
             <Link href="/quote" style={linkStyle}>
               quote form
             </Link>
