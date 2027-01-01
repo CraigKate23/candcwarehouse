@@ -416,7 +416,14 @@ export default function Home() {
               Amazon FBA prep in Charleston, SC
             </Link>
             : inspection, FNSKU labeling, polybagging, and forwarding from
-            the same buildings.
+            the same buildings. Orders to customers or DCs leave as{" "}
+            <Link
+              href="/services/pick-pack"
+              style={{ color: colors.accent, textDecoration: "underline" }}
+            >
+              pick and pack fulfillment in Charleston, SC
+            </Link>
+            .
           </p>
         </div>
       </section>

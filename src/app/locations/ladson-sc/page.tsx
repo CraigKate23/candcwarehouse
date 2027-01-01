@@ -222,6 +222,10 @@ export default function LadsonLocationPage() {
             <Link href="/services/fba-prep" style={linkStyle}>
               Amazon FBA prep
             </Link>
+            ,{" "}
+            <Link href="/services/pick-pack" style={linkStyle}>
+              pick and pack
+            </Link>
             , and{" "}
             <Link href="/services/drayage" style={linkStyle}>
               drayage
@@ -389,7 +393,12 @@ export default function LadsonLocationPage() {
             <Link href="/services/fba-prep" style={linkStyle}>
               Amazon FBA prep in Charleston, SC
             </Link>
-            , already listed for this address. The same services, run as one
+            , already listed for this address. Orders to customers or DCs
+            can leave as{" "}
+            <Link href="/services/pick-pack" style={linkStyle}>
+              pick and pack
+            </Link>
+            . The same services, run as one
             operation, are the{" "}
             <Link href={threePlPath} style={linkStyle}>
               third-party logistics warehouse in Charleston, SC

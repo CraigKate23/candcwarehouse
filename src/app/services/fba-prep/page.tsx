@@ -502,7 +502,7 @@ export default function FbaPrepPage() {
                 building. They are booked as different work. That order work
                 is{" "}
                 <Link href="/services/pick-pack" style={linkStyle}>
-                  pick and pack
+                  pick and pack fulfillment in Charleston, SC
                 </Link>
                 .
               </>

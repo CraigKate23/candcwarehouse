@@ -634,7 +634,24 @@ export default function BondedStoragePage() {
             />
             <CapCard
               label="Withdrawal support"
-              body="We coordinate with your customs broker on entry, withdrawal, and re-export filings — and on the warehouse-side recordkeeping CBP requires."
+              body={
+                <>
+                  We coordinate with your customs broker on entry, withdrawal,
+                  and re-export filings — and on the warehouse-side
+                  recordkeeping CBP requires. After a withdrawal, orders can
+                  leave as{" "}
+                  <Link
+                    href="/services/pick-pack"
+                    style={{
+                      color: colors.accent,
+                      textDecoration: "underline",
+                    }}
+                  >
+                    pick and pack
+                  </Link>
+                  .
+                </>
+              }
             />
             <CapCard
               label="Feed Amazon FBA on bond"
