@@ -218,9 +218,13 @@ export default function HanahanLocationPage() {
             <Link href="/services/cross-dock" style={linkStyle}>
               cross docking in Charleston, SC
             </Link>
-            , and{" "}
+            ,{" "}
             <Link href="/services/fba-prep" style={linkStyle}>
               Amazon FBA prep
+            </Link>
+            , and{" "}
+            <Link href="/services/pick-pack" style={linkStyle}>
+              pick and pack
             </Link>
             , plus the rest of the ten below.
           </p>
@@ -382,7 +386,12 @@ export default function HanahanLocationPage() {
             <Link href="/services/fba-prep" style={linkStyle}>
               Amazon FBA prep
             </Link>
-            , already listed for this address. The same services, run as one
+            , already listed for this address. Orders to customers or DCs
+            can leave as{" "}
+            <Link href="/services/pick-pack" style={linkStyle}>
+              pick and pack
+            </Link>
+            . The same services, run as one
             operation, are the{" "}
             <Link href={threePlPath} style={linkStyle}>
               third-party logistics warehouse in Charleston, SC

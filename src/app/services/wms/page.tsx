@@ -121,6 +121,13 @@ export default function WmsPage() {
             >
               third-party logistics in Charleston
             </Link>
+            . Order fulfillment off those counts is{" "}
+            <Link
+              href="/services/pick-pack"
+              style={{ color: colors.accent, textDecoration: "underline" }}
+            >
+              pick and pack fulfillment in Charleston, SC
+            </Link>
             .
           </>
         }

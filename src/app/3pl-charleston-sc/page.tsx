@@ -519,7 +519,7 @@ export default function ThreePlCharlestonPage() {
           </h3>
           <p style={ledeStyle}>
             <Link href="/services/pick-pack" style={linkStyle}>
-              Pick and pack
+              Pick and pack fulfillment in Charleston, SC
             </Link>{" "}
             pulls each, inner, case, or pallet from the rack, packs it to
             the spec on the order, and tenders it parcel or LTL. Picks are

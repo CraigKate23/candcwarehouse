@@ -114,6 +114,7 @@ const RELATED: { href: string; label: string }[] = [
   { href: "/services/devanning", label: "Container devanning in Charleston" },
   { href: "/services/bonded-storage", label: "Bonded storage" },
   { href: "/services/wms", label: "WMS-tracked inventory" },
+  { href: "/services/pick-pack", label: "Pick and pack" },
   { href: ladsonLocation.path, label: ladsonLocation.query },
   { href: hanahanLocation.path, label: hanahanLocation.query },
   { href: terminalsGuidePath, label: "Terminal distances" },
@@ -924,7 +925,11 @@ export default function PortOfCharlestonToAmazonFbaPage() {
             <Link href="/services/fba-prep" style={linkStyle}>
               Amazon FBA prep in Charleston, SC
             </Link>
-            .
+            . Orders to your customers or DCs are{" "}
+            <Link href="/services/pick-pack" style={linkStyle}>
+              pick and pack fulfillment in Charleston, SC
+            </Link>
+            , booked as different work from this prep line.
           </p>
         </div>
       </section>
